@@ -28,7 +28,7 @@
     "@fullhuman/postcss-purgecss": "9.1.0",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/typescript-checker": "10.1.1",
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "fallow": "3.42.0",
     "gzip-cli": "1.2.0",
     "lefthook": "2.2.2",
