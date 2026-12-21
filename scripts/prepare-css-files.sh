@@ -5,7 +5,7 @@ source bgord-scripts/base.sh
 setup_base_config
 
 step_start "Design system CSS build"
-bun dist/index.js
+bun dist/generate.js
 step_end "Design system CSS build"
 
 step_start "lib.ts build"
@@ -42,7 +42,7 @@ bunx gzip dist/*.min.css --extension=gz --extension=br
 step_end "Files compress"
 
 step_start "Cleanup"
-rm -rf dist/index.js
+rm -rf dist/generate.js
 rm dist/lib.ts
 rm dist/main.css
 step_end "Cleanup"

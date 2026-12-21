@@ -7,7 +7,7 @@ setup_base_config
 OUTPUT_DIRECTORY="dist"
 
 step_start "Package build"
-bun build src/index.ts --format esm --outdir $OUTPUT_DIRECTORY
+bun build scripts/generate.ts --format esm --outdir $OUTPUT_DIRECTORY
 step_end "Package build"
 
 step_start "CSS purge CLI build"

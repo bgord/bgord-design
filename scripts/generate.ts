@@ -1,10 +1,10 @@
-import { BreakpointRegistry } from "./breakpoint-registry";
-import { GenerateCSS } from "./generate-css";
-import { GenerateLib } from "./generate-lib";
-import { GenerateTypes } from "./generate-types";
-import { StateRegistry } from "./state-registry";
-import * as TokenGenerators from "./tokens";
-import * as UtilityGenerators from "./utilities";
+import { BreakpointRegistry } from "../src/breakpoint-registry";
+import { GenerateCSS } from "../src/generate-css";
+import { GenerateLib } from "../src/generate-lib";
+import { GenerateTypes } from "../src/generate-types";
+import { StateRegistry } from "../src/state-registry";
+import * as TokenGenerators from "../src/tokens";
+import * as UtilityGenerators from "../src/utilities";
 
 void (async function main() {
   const breakpointRegistry = new BreakpointRegistry({ md: "768" });

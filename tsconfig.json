@@ -7,8 +7,8 @@
     "declarationMap": false,
     "skipLibCheck": true,
     "incremental": true,
+    "tsBuildInfoFile": "tsconfig.tsbuildinfo",
     "stripInternal": true,
-    "rootDir": "src",
     "outDir": "dist",
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
@@ -18,5 +18,5 @@
     "noUnusedParameters": true,
     "types": ["bun"]
   },
-  "include": ["src"]
+  "include": ["src", "scripts"]
 }
