@@ -2,6 +2,11 @@
   "schema_version": "1",
   "verdicts": [
     {
+      "review_key": "c25754f54b544b05",
+      "verdict": "equivalent",
+      "note": "src/css-purge.ts - CLI entry invocation, only reachable by spawning the CLI process"
+    },
+    {
       "review_key": "417bc7a7397f4e79",
       "verdict": "equivalent",
       "note": "src/generate-css.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
