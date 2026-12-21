@@ -29,7 +29,7 @@
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/typescript-checker": "10.1.1",
     "@types/bun": "1.4.5",
-    "fallow": "3.42.0",
+    "fallow": "3.58.0",
     "gzip-cli": "1.2.0",
     "lefthook": "2.3.3",
     "lightningcss-cli": "1.33.0",
