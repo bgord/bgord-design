@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 import purgecss from "@fullhuman/postcss-purgecss";
-import postcss, { type PluginCreator } from "postcss";
+import postcss, { type Plugin } from "postcss";
 
-export const keepResetLayer: PluginCreator<void> = () => ({
+export const keepResetLayer: Plugin = {
   postcssPlugin: "keep-reset-layer",
   AtRule: {
     layer(atRule) {
@@ -12,8 +12,7 @@ export const keepResetLayer: PluginCreator<void> = () => ({
       }
     },
   },
-});
-keepResetLayer.postcss = true;
+};
 
 export function dataAttributeAwareExtractor(content: string) {
   const tokens = content.match(/[\w-/:%]+(?<!:)/g) || [];
