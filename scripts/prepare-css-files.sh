@@ -23,10 +23,12 @@ bunx tsc dist/lib.ts \
 step_end "lib.d.ts generate"
 
 step_start "Files format"
-bunx @biomejs/biome format --write dist/main.css
-bunx @biomejs/biome format --write dist/index.d.ts
-bunx @biomejs/biome format --write dist/lib.d.ts
-bunx @biomejs/biome format --write dist/lib.js
+# bun fmt skips the git-ignored dist/, hence stdin and a path outside of it
+for file in index.d.ts lib.d.ts lib.js
+do
+  bun fmt --stdin-filepath="$file" < "dist/$file" > "dist/$file.tmp"
+  mv "dist/$file.tmp" "dist/$file"
+done
 step_end "Files format"
 
 step_start "Files preprocess"
@@ -38,7 +40,7 @@ bunx lightningcss-cli dist/main.css \
 step_end "Files preprocess"
 
 step_start "Files compress"
-bunx gzip dist/*.min.css --extension=gz --extension=br
+bun scripts/compress-css.ts
 step_end "Files compress"
 
 step_start "Cleanup"
