@@ -9,11 +9,9 @@ export class CssRuleRegular implements CssRuleStrategy {
   ) {}
 
   get(): string {
-    // Stryker disable all
     return `${this.selector} { ${Object.entries(this.attributes)
       .map(([key, value]) => `${key}: ${value};`)
       .join("\n")} }`;
-    // Stryker restore all
   }
 }
 
@@ -24,8 +22,6 @@ export class CssRuleMedia implements CssRuleStrategy {
   ) {}
 
   get(): string {
-    // Stryker disable all
     return `@media ${this.query} { ${this.rules.map((rule) => rule.get()).join("\n")} }`;
-    // Stryker restore all
   }
 }

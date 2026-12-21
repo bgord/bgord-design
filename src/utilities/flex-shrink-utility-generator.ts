@@ -20,9 +20,7 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-shrink='${key}']`, { "flex-shrink": value }));
     }
 
-    // Stryker disable all
     result += regular.map((rule) => rule.get()).join("\n");
-    // Stryker restore all
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -33,9 +31,7 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-shrink='${key}']`, { "flex-shrink": value }));
       }
 
-      // Stryker disable all
       result += responsive.map((rule) => rule.get()).join("\n");
-      // Stryker restore all
 
       result += "}";
     }
@@ -48,10 +44,8 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    // Stryker disable all
     return ["shrink", ...this.breakpointRegistry.entries.map(([name]) => `${name}-shrink`)]
       .map((key) => `"data-${key}"?: ${type};`)
       .join(" ");
-    // Stryker restore all
   }
 }

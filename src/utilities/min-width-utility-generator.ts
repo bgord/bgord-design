@@ -20,9 +20,7 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-minw='${key}']`, { "min-width": value }));
     }
 
-    // Stryker disable all
     result += regular.map((rule) => rule.get()).join("\n");
-    // Stryker restore all
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -33,9 +31,7 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-minw='${key}']`, { "min-width": value }));
       }
 
-      // Stryker disable all
       result += responsive.map((rule) => rule.get()).join("\n");
-      // Stryker restore all
 
       result += "}";
     }
@@ -48,10 +44,8 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    // Stryker disable all
     return ["minw", ...this.breakpointRegistry.entries.map(([name]) => `${name}-minw`)]
       .map((key) => `"data-${key}"?: ${type};`)
       .join(" ");
-    // Stryker restore all
   }
 }

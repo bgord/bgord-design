@@ -37,7 +37,6 @@ export const content = [
 
 export const safelist = { standard: [":focus-visible", "tabindex"] };
 
-// Stryker disable next-line ObjectLiteral
 const plugins = [
   keepResetLayer,
   purgecss({ content, safelist, defaultExtractor: dataAttributeAwareExtractor }),
@@ -53,7 +52,6 @@ export async function main(argv: Array<string>, isEntrypoint: boolean): Promise<
     process.exit(1);
   } else {
     const css = await Bun.file(path).text();
-    // Stryker disable next-line ObjectLiteral
     const result = await postcss(plugins).process(css, { from: undefined });
 
     await Bun.write(path, result.css);

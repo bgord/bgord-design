@@ -27,9 +27,7 @@ export class ZIndexUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-z='${key}']`, { "z-index": `var(--${variable})` }));
     }
 
-    // Stryker disable all
     result += regular.map((rule) => rule.get()).join("\n");
-    // Stryker restore all
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -42,9 +40,7 @@ export class ZIndexUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-z='${key}']`, { "z-index": `var(--${variable})` }));
       }
 
-      // Stryker disable all
       result += responsive.map((rule) => rule.get()).join("\n");
-      // Stryker restore all
 
       result += "}";
     }
@@ -58,10 +54,8 @@ export class ZIndexUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    // Stryker disable all
     return ["z", ...this.breakpointRegistry.entries.map(([name]) => `${name}-z`)]
       .map((key) => `"data-${key}"?: ${type};`)
       .join(" ");
-    // Stryker restore all
   }
 }

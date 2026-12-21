@@ -3,7 +3,6 @@ import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class TransformUtilityGenerator extends UtilityGenerator {
-  // Stryker disable all
   config = {
     uppercase: "uppercase",
     lowercase: "lowercase",
@@ -17,7 +16,6 @@ export class TransformUtilityGenerator extends UtilityGenerator {
     "line-clamp": "line-clamp",
     "font-variant-numeric": "tabular-nums",
   };
-  // Stryker restore all
 
   constructor(readonly breakpointRegistry: BreakpointRegistry) {
     super("Transform utilities");
@@ -87,9 +85,7 @@ export class TransformUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-transform~='${key}']`, { "text-transform": value }));
     }
 
-    // Stryker disable all
     result += regular.map((rule) => rule.get()).join("\n");
-    // Stryker restore all
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -165,9 +161,7 @@ export class TransformUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      // Stryker disable all
       result += responsive.map((rule) => rule.get()).join("\n");
-      // Stryker restore all
 
       result += "}";
     }
@@ -180,10 +174,8 @@ export class TransformUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    // Stryker disable all
     return ["transform", ...this.breakpointRegistry.entries.map(([name]) => `${name}-transform`)]
       .map((key) => `"data-${key}"?: ${type};`)
       .join(" ");
-    // Stryker restore all
   }
 }

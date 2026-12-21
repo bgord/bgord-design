@@ -27,9 +27,7 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-br='${key}']`, { "border-radius": `var(--${variable})` }));
     }
 
-    // Stryker disable all
     result += regular.map((rule) => rule.get()).join("\n");
-    // Stryker restore all
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -44,9 +42,7 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      // Stryker disable all
       result += responsive.map((rule) => rule.get()).join("\n");
-      // Stryker restore all
 
       result += "}";
     }
@@ -60,10 +56,8 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    // Stryker disable all
     return ["br", ...this.breakpointRegistry.entries.map(([name]) => `${name}-br`)]
       .map((key) => `"data-${key}"?: ${type};`)
       .join(" ");
-    // Stryker restore all
   }
 }

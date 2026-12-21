@@ -1,4 +1,3 @@
-// Stryker disable all
 import { BreakpointRegistry } from "./breakpoint-registry";
 import { GenerateCSS } from "./generate-css";
 import { GenerateLib } from "./generate-lib";
@@ -264,4 +263,3 @@ void (async function main() {
   await GenerateLib.process(tokens);
   await GenerateTypes.process(generators);
 })();
-// Stryker restore all
