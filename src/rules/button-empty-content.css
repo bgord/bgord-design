@@ -1,4 +1,3 @@
-/* biome-ignore-all lint/complexity/noImportantStyles: rule highlights must override app styles */
 button:empty:not([aria-label]):not([aria-labelledby]) {
   border: 2px solid red !important;
   content: "Rule #9 violation (button-empty-content)";

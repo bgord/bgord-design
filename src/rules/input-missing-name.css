@@ -1,4 +1,3 @@
-/* biome-ignore-all lint/complexity/noImportantStyles: rule highlights must override app styles */
 input:not([name]) {
   border: 2px solid red !important;
   content: "Rule #10 violation (input-missing-name)";

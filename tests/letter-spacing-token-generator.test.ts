@@ -39,7 +39,7 @@ describe("LetterSpacingTokenGenerator", () => {
       Number.parseFloat(generator.base[`letter-spacing-${key}`] as string),
     );
 
-    expect(ordered).toEqual([...ordered].sort((a, b) => a - b));
+    expect(ordered).toEqual(ordered.toSorted((a, b) => a - b));
   });
 
   test("with overrides", () => {

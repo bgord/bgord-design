@@ -37,7 +37,7 @@ describe("LineHeightTokenGenerator", () => {
       Number(generator.base[`line-height-${key}`]),
     );
 
-    expect(ordered).toEqual([...ordered].sort((a, b) => a - b));
+    expect(ordered).toEqual(ordered.toSorted((a, b) => a - b));
   });
 
   test("with overrides", () => {

@@ -108,7 +108,7 @@ describe("css-purge", () => {
   });
 
   test("main - keeps the focus ring on :where selectors", async () => {
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockImplementation(() => ({
       text: async () => ":where(a,[tabindex]):focus-visible{outline:none}:where(a,button):hover{color:red}",
     }));
@@ -124,7 +124,7 @@ describe("css-purge", () => {
   });
 
   test("main - purges the file at the given path", async () => {
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockImplementation(() => ({
       text: async () => "@layer reset{a{color:red}}.unused{color:blue}",
     }));
@@ -138,7 +138,7 @@ describe("css-purge", () => {
 
   test("main - without a path", async () => {
     using stderrWrite = spyOn(process.stderr, "write").mockImplementation(jest.fn());
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     using processExit = spyOn(process, "exit").mockImplementation(jest.fn());
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 

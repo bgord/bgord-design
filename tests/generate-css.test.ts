@@ -14,7 +14,7 @@ const tokens = [AxisPlacementUtilityGenerator];
 
 describe("GenerateCSS", async () => {
   test("process", async () => {
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockImplementation(() => ({ text: () => "" }));
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 

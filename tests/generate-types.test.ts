@@ -11,7 +11,7 @@ const generators = [AxisPlacementUtilityGenerator];
 
 describe("GenerateTypes", async () => {
   test("process", async () => {
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     using _ = spyOn(Bun, "file").mockImplementation(() => ({}));
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 
