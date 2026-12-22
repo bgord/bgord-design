@@ -32,11 +32,7 @@ done
 step_end "Files format"
 
 step_start "Files preprocess"
-bunx lightningcss-cli dist/main.css \
-  --targets ">1%, not dead" \
-  --minify \
-  --bundle \
-  -o dist/main.min.css
+bun build dist/main.css --minify --outfile dist/main.min.css
 step_end "Files preprocess"
 
 step_start "Files compress"

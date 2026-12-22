@@ -29,7 +29,6 @@
     "fallow": "3.59.1",
     "fallow-type-aware": "3.59.1",
     "lefthook": "2.3.3",
-    "lightningcss-cli": "1.33.0",
     "postcss": "8.5.35",
     "publint": "0.3.25",
     "typescript": "7.1.2"
