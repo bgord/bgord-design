@@ -24,7 +24,6 @@
     "prepublish": "bash scripts/prepare-css-files.sh"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
     "@fullhuman/postcss-purgecss": "9.1.0",
     "@types/bun": "1.5.0",
     "fallow": "3.58.0",
