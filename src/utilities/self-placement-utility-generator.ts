@@ -27,7 +27,7 @@ export class SelfPlacementUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-self='${key}']`, { "align-self": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -38,7 +38,7 @@ export class SelfPlacementUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-self='${key}']`, { "align-self": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -51,8 +51,9 @@ export class SelfPlacementUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["self", ...this.breakpointRegistry.entries.map(([name]) => `${name}-self`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["self", ...this.breakpointRegistry.entries.map(([name]) => `${name}-self`)],
+      type,
+    );
   }
 }

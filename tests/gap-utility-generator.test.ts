@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { BreakpointRegistry } from "../src/breakpoint-registry";
 import * as Tokens from "../src/tokens";
 import { GapUtilityGenerator } from "../src/utilities";
@@ -93,5 +93,19 @@ describe("GapUtilityGenerator", () => {
       "data-gap"?: "0" | "0-5" | "1" | "1-5" | "2" | "2-5" | "3" | "4" | "5" | "6" | "8" | "12" | "16" | "auto" | "huge";
       "data-md-gap"?: "0" | "0-5" | "1" | "1-5" | "2" | "2-5" | "3" | "4" | "5" | "6" | "8" | "12" | "16" | "auto" | "huge";
     `);
+  });
+
+  test("exact output", () => {
+    const SpacingTokenGenerator = new Tokens.SpacingTokenGenerator();
+    using _ = spyOn(SpacingTokenGenerator, "getConfig").mockReturnValue({
+      "spacing-1": "4px",
+      "spacing-2": "8px",
+    });
+    const generator = new GapUtilityGenerator(breakpoints, SpacingTokenGenerator);
+
+    expect(generator.css()).toEqual(
+      "[data-gap='1'] { gap: var(--spacing-1); }\n[data-gap='2'] { gap: var(--spacing-2); }@media (max-width: 768px) { [data-md-gap='1'] { gap: var(--spacing-1); }\n[data-md-gap='2'] { gap: var(--spacing-2); }}",
+    );
+    expect(generator.toTypeScript()).toEqual(`"data-gap"?: "1" | "2"; "data-md-gap"?: "1" | "2";`);
   });
 });

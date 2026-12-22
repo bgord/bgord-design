@@ -27,7 +27,7 @@ export class GapUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-gap='${key}']`, { gap: `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -40,7 +40,7 @@ export class GapUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-gap='${key}']`, { gap: `var(--${variable})` }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -54,8 +54,6 @@ export class GapUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["gap", ...this.breakpointRegistry.entries.map(([name]) => `${name}-gap`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["gap", ...this.breakpointRegistry.entries.map(([name]) => `${name}-gap`)], type);
   }
 }

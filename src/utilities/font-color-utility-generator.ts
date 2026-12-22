@@ -57,7 +57,7 @@ export class FontColorUtilityGenerator extends UtilityGenerator {
       regular.push(...this.stateRegistry.scope(state, stateful));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleStrategy> = [];
@@ -86,7 +86,7 @@ export class FontColorUtilityGenerator extends UtilityGenerator {
         responsive.push(...this.stateRegistry.scope(state, stateful));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -100,15 +100,16 @@ export class FontColorUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "color",
-      ...this.stateRegistry.entries.map(([state]) => `${state}-color`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-color`),
-      ...this.breakpointRegistry.entries.flatMap(([name]) =>
-        this.stateRegistry.entries.map(([state]) => `${name}-${state}-color`),
-      ),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "color",
+        ...this.stateRegistry.entries.map(([state]) => `${state}-color`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-color`),
+        ...this.breakpointRegistry.entries.flatMap(([name]) =>
+          this.stateRegistry.entries.map(([state]) => `${name}-${state}-color`),
+        ),
+      ],
+      type,
+    );
   }
 }

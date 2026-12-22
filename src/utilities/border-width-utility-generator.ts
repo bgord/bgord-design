@@ -68,7 +68,7 @@ export class BorderWidthUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-bwl='${key}']`, { "border-left-width": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -130,7 +130,7 @@ export class BorderWidthUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -144,23 +144,24 @@ export class BorderWidthUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "bw",
-      "bwx",
-      "bwy",
-      "bwt",
-      "bwr",
-      "bwb",
-      "bwl",
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bw`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwx`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwy`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwt`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwr`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwb`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwl`),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "bw",
+        "bwx",
+        "bwy",
+        "bwt",
+        "bwr",
+        "bwb",
+        "bwl",
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bw`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwx`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwy`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwt`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwr`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwb`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bwl`),
+      ],
+      type,
+    );
   }
 }

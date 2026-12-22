@@ -25,7 +25,7 @@ export class FlexDirectionUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-dir='${key}']`, { "flex-direction": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -36,7 +36,7 @@ export class FlexDirectionUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-dir='${key}']`, { "flex-direction": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -49,8 +49,6 @@ export class FlexDirectionUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["dir", ...this.breakpointRegistry.entries.map(([name]) => `${name}-dir`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["dir", ...this.breakpointRegistry.entries.map(([name]) => `${name}-dir`)], type);
   }
 }

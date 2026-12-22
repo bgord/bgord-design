@@ -27,7 +27,7 @@ export class FontFamilyUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-ff='${key}']`, { "font-family": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -42,7 +42,7 @@ export class FontFamilyUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -56,8 +56,6 @@ export class FontFamilyUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["ff", ...this.breakpointRegistry.entries.map(([name]) => `${name}-ff`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["ff", ...this.breakpointRegistry.entries.map(([name]) => `${name}-ff`)], type);
   }
 }

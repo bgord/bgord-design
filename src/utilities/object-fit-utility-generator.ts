@@ -26,7 +26,7 @@ export class ObjectFitUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-object-fit='${key}']`, { "object-fit": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -37,7 +37,7 @@ export class ObjectFitUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-object-fit='${key}']`, { "object-fit": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -50,8 +50,9 @@ export class ObjectFitUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["object-fit", ...this.breakpointRegistry.entries.map(([name]) => `${name}-object-fit`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["object-fit", ...this.breakpointRegistry.entries.map(([name]) => `${name}-object-fit`)],
+      type,
+    );
   }
 }

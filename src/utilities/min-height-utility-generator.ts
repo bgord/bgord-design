@@ -20,7 +20,7 @@ export class MinHeightUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-minh='${key}']`, { "min-height": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class MinHeightUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-minh='${key}']`, { "min-height": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class MinHeightUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["minh", ...this.breakpointRegistry.entries.map(([name]) => `${name}-minh`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["minh", ...this.breakpointRegistry.entries.map(([name]) => `${name}-minh`)],
+      type,
+    );
   }
 }

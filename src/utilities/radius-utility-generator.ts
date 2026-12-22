@@ -27,7 +27,7 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-br='${key}']`, { "border-radius": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -42,7 +42,7 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -56,8 +56,6 @@ export class RadiusUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["br", ...this.breakpointRegistry.entries.map(([name]) => `${name}-br`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["br", ...this.breakpointRegistry.entries.map(([name]) => `${name}-br`)], type);
   }
 }

@@ -46,7 +46,7 @@ export class PositionersUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-inset='${key}']`, { inset: `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -80,7 +80,7 @@ export class PositionersUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-inset='${key}']`, { inset: `var(--${variable})` }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -94,19 +94,20 @@ export class PositionersUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "top",
-      "right",
-      "bottom",
-      "left",
-      "inset",
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-top`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-right`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bottom`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-left`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-inset`),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "inset",
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-top`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-right`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bottom`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-left`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-inset`),
+      ],
+      type,
+    );
   }
 }

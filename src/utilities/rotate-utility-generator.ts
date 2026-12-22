@@ -20,7 +20,7 @@ export class RotateUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-rotate='${key}']`, { transform: `rotate(${value}deg)` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -33,7 +33,7 @@ export class RotateUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -46,8 +46,9 @@ export class RotateUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["rotate", ...this.breakpointRegistry.entries.map(([name]) => `${name}-rotate`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["rotate", ...this.breakpointRegistry.entries.map(([name]) => `${name}-rotate`)],
+      type,
+    );
   }
 }

@@ -111,7 +111,7 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
       regular.push(...this.stateRegistry.scope(state, stateful));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleStrategy> = [];
@@ -196,7 +196,7 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
         responsive.push(...this.stateRegistry.scope(state, stateful));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -210,27 +210,28 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "bc",
-      "bct",
-      "bcr",
-      "bcb",
-      "bcl",
-      "bcx",
-      "bcy",
-      ...this.stateRegistry.entries.map(([state]) => `${state}-bc`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bc`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bct`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcr`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcb`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcl`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcx`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcy`),
-      ...this.breakpointRegistry.entries.flatMap(([name]) =>
-        this.stateRegistry.entries.map(([state]) => `${name}-${state}-bc`),
-      ),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "bc",
+        "bct",
+        "bcr",
+        "bcb",
+        "bcl",
+        "bcx",
+        "bcy",
+        ...this.stateRegistry.entries.map(([state]) => `${state}-bc`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bc`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bct`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcr`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcb`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcl`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcx`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcy`),
+        ...this.breakpointRegistry.entries.flatMap(([name]) =>
+          this.stateRegistry.entries.map(([state]) => `${name}-${state}-bc`),
+        ),
+      ],
+      type,
+    );
   }
 }

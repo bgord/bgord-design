@@ -45,7 +45,7 @@ export class OpacityUtilityGenerator extends UtilityGenerator {
       regular.push(...this.stateRegistry.scope(state, stateful));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleStrategy> = [];
@@ -76,7 +76,7 @@ export class OpacityUtilityGenerator extends UtilityGenerator {
         responsive.push(...this.stateRegistry.scope(state, stateful));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -90,15 +90,16 @@ export class OpacityUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "opacity",
-      ...this.stateRegistry.entries.map(([state]) => `${state}-opacity`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-opacity`),
-      ...this.breakpointRegistry.entries.flatMap(([name]) =>
-        this.stateRegistry.entries.map(([state]) => `${name}-${state}-opacity`),
-      ),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "opacity",
+        ...this.stateRegistry.entries.map(([state]) => `${state}-opacity`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-opacity`),
+        ...this.breakpointRegistry.entries.flatMap(([name]) =>
+          this.stateRegistry.entries.map(([state]) => `${name}-${state}-opacity`),
+        ),
+      ],
+      type,
+    );
   }
 }

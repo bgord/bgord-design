@@ -60,7 +60,7 @@ export class BackgroundUtilityGenerator extends UtilityGenerator {
       regular.push(...this.stateRegistry.scope(state, stateful));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleStrategy> = [];
@@ -91,7 +91,7 @@ export class BackgroundUtilityGenerator extends UtilityGenerator {
         responsive.push(...this.stateRegistry.scope(state, stateful));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -105,15 +105,16 @@ export class BackgroundUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "bg",
-      ...this.stateRegistry.entries.map(([state]) => `${state}-bg`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-bg`),
-      ...this.breakpointRegistry.entries.flatMap(([name]) =>
-        this.stateRegistry.entries.map(([state]) => `${name}-${state}-bg`),
-      ),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "bg",
+        ...this.stateRegistry.entries.map(([state]) => `${state}-bg`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bg`),
+        ...this.breakpointRegistry.entries.flatMap(([name]) =>
+          this.stateRegistry.entries.map(([state]) => `${name}-${state}-bg`),
+        ),
+      ],
+      type,
+    );
   }
 }

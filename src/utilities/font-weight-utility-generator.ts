@@ -27,7 +27,7 @@ export class FontWeightUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-fw='${key}']`, { "font-weight": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -42,7 +42,7 @@ export class FontWeightUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -56,8 +56,6 @@ export class FontWeightUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["fw", ...this.breakpointRegistry.entries.map(([name]) => `${name}-fw`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["fw", ...this.breakpointRegistry.entries.map(([name]) => `${name}-fw`)], type);
   }
 }

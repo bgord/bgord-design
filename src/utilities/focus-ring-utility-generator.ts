@@ -32,7 +32,7 @@ export class FocusRingUtilityGenerator extends UtilityGenerator {
       );
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -50,7 +50,7 @@ export class FocusRingUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -64,8 +64,9 @@ export class FocusRingUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["focus-ring", ...this.breakpointRegistry.entries.map(([name]) => `${name}-focus-ring`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["focus-ring", ...this.breakpointRegistry.entries.map(([name]) => `${name}-focus-ring`)],
+      type,
+    );
   }
 }

@@ -27,7 +27,7 @@ export class LineHeightUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-lh='${key}']`, { "line-height": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -42,7 +42,7 @@ export class LineHeightUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -56,8 +56,6 @@ export class LineHeightUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["lh", ...this.breakpointRegistry.entries.map(([name]) => `${name}-lh`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(["lh", ...this.breakpointRegistry.entries.map(([name]) => `${name}-lh`)], type);
   }
 }

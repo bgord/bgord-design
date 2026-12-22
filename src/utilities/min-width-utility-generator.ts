@@ -20,7 +20,7 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-minw='${key}']`, { "min-width": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-minw='${key}']`, { "min-width": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class MinWidthUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["minw", ...this.breakpointRegistry.entries.map(([name]) => `${name}-minw`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["minw", ...this.breakpointRegistry.entries.map(([name]) => `${name}-minw`)],
+      type,
+    );
   }
 }

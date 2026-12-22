@@ -20,7 +20,7 @@ export class FlexWrapUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-wrap='${key}']`, { "flex-wrap": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class FlexWrapUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-wrap='${key}']`, { "flex-wrap": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class FlexWrapUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["wrap", ...this.breakpointRegistry.entries.map(([name]) => `${name}-wrap`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["wrap", ...this.breakpointRegistry.entries.map(([name]) => `${name}-wrap`)],
+      type,
+    );
   }
 }

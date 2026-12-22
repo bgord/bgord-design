@@ -20,7 +20,7 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-shrink='${key}']`, { "flex-shrink": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-shrink='${key}']`, { "flex-shrink": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class FlexShrinkUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["shrink", ...this.breakpointRegistry.entries.map(([name]) => `${name}-shrink`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["shrink", ...this.breakpointRegistry.entries.map(([name]) => `${name}-shrink`)],
+      type,
+    );
   }
 }

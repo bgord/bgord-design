@@ -20,7 +20,7 @@ export class FlexGrowUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-grow='${key}']`, { "flex-grow": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class FlexGrowUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-grow='${key}']`, { "flex-grow": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class FlexGrowUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["grow", ...this.breakpointRegistry.entries.map(([name]) => `${name}-grow`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["grow", ...this.breakpointRegistry.entries.map(([name]) => `${name}-grow`)],
+      type,
+    );
   }
 }

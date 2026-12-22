@@ -20,7 +20,7 @@ export class FlexBasisUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-basis='${key}']`, { "flex-basis": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -31,7 +31,7 @@ export class FlexBasisUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-basis='${key}']`, { "flex-basis": value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -44,8 +44,9 @@ export class FlexBasisUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["basis", ...this.breakpointRegistry.entries.map(([name]) => `${name}-basis`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["basis", ...this.breakpointRegistry.entries.map(([name]) => `${name}-basis`)],
+      type,
+    );
   }
 }

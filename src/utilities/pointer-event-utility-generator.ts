@@ -20,7 +20,7 @@ export class PointerEventUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-pointer-events='${key}']`, { "pointer-events": value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -33,7 +33,7 @@ export class PointerEventUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -46,8 +46,9 @@ export class PointerEventUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["pointer-events", ...this.breakpointRegistry.entries.map(([name]) => `${name}-pointer-events`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["pointer-events", ...this.breakpointRegistry.entries.map(([name]) => `${name}-pointer-events`)],
+      type,
+    );
   }
 }

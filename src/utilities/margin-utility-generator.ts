@@ -70,7 +70,7 @@ export class MarginUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-ml='${key}']`, { "margin-left": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -130,7 +130,7 @@ export class MarginUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -144,23 +144,24 @@ export class MarginUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "m",
-      "mx",
-      "my",
-      "mt",
-      "mr",
-      "mb",
-      "ml",
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-m`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-mx`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-my`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-mt`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-mr`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-mb`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-ml`),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "m",
+        "mx",
+        "my",
+        "mt",
+        "mr",
+        "mb",
+        "ml",
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-m`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mx`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-my`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mt`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mr`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mb`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-ml`),
+      ],
+      type,
+    );
   }
 }

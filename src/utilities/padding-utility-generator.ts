@@ -77,7 +77,7 @@ export class PaddingUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-pl='${key}']`, { "padding-left": `var(--${variable})` }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -138,7 +138,7 @@ export class PaddingUtilityGenerator extends UtilityGenerator {
         );
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -152,23 +152,24 @@ export class PaddingUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return [
-      "p",
-      "px",
-      "py",
-      "pt",
-      "pr",
-      "pb",
-      "pl",
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-p`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-px`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-py`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-pt`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-pr`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-pb`),
-      ...this.breakpointRegistry.entries.map(([name]) => `${name}-pl`),
-    ]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      [
+        "p",
+        "px",
+        "py",
+        "pt",
+        "pr",
+        "pb",
+        "pl",
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-p`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-px`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-py`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-pt`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-pr`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-pb`),
+        ...this.breakpointRegistry.entries.map(([name]) => `${name}-pl`),
+      ],
+      type,
+    );
   }
 }

@@ -27,7 +27,7 @@ export class PositionUtilityGenerator extends UtilityGenerator {
       regular.push(new CssRuleRegular(`[data-position='${key}']`, { position: value }));
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -38,7 +38,7 @@ export class PositionUtilityGenerator extends UtilityGenerator {
         responsive.push(new CssRuleRegular(`[data-${name}-position='${key}']`, { position: value }));
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -51,8 +51,9 @@ export class PositionUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["position", ...this.breakpointRegistry.entries.map(([name]) => `${name}-position`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["position", ...this.breakpointRegistry.entries.map(([name]) => `${name}-position`)],
+      type,
+    );
   }
 }

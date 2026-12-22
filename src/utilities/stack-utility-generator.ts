@@ -37,7 +37,7 @@ export class StackUtilityGenerator extends UtilityGenerator {
       }
     }
 
-    result += regular.map((rule) => rule.get()).join("\n");
+    result += this.rules(regular);
 
     for (const [name, breakpoint] of this.breakpointRegistry.entries) {
       const responsive: Array<CssRuleRegular> = [];
@@ -65,7 +65,7 @@ export class StackUtilityGenerator extends UtilityGenerator {
         }
       }
 
-      result += responsive.map((rule) => rule.get()).join("\n");
+      result += this.rules(responsive);
 
       result += "}";
     }
@@ -78,8 +78,9 @@ export class StackUtilityGenerator extends UtilityGenerator {
       .map((key) => `"${key}"`)
       .join(" | ");
 
-    return ["stack", ...this.breakpointRegistry.entries.map(([name]) => `${name}-stack`)]
-      .map((key) => `"data-${key}"?: ${type};`)
-      .join(" ");
+    return this.attributes(
+      ["stack", ...this.breakpointRegistry.entries.map(([name]) => `${name}-stack`)],
+      type,
+    );
   }
 }
