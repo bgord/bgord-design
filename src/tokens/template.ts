@@ -1,27 +1,21 @@
-type TokenType = string;
-
-export type TokenConfigType = Record<string, TokenType>;
+export type TokenConfigType = Record<string, string>;
 
 export abstract class TokenGenerator {
   abstract base: TokenConfigType;
 
-  overrides: TokenConfigType;
-
-  name: string;
-
-  constructor(name: string, overrides: TokenConfigType) {
-    this.name = name;
-    this.overrides = overrides;
-  }
+  constructor(
+    readonly name: string,
+    readonly overrides: TokenConfigType,
+  ) {}
 
   getConfig() {
     return { ...this.base, ...this.overrides };
   }
 
   getTokens(): string {
-    const config = this.getConfig();
-
-    return Object.entries(config).reduce((result, [name, value]) => `${result}--${name}: ${value};\n`, "");
+    return Object.entries(this.getConfig())
+      .map(([name, value]) => `--${name}: ${value};\n`)
+      .join("");
   }
 
   toTypeScript(): string {
