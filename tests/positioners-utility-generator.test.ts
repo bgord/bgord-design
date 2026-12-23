@@ -11,6 +11,21 @@ describe("PositionersUtilityGenerator", () => {
     const generator = new PositionersUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
     expect(generator.css()).toEqualIgnoringWhitespace(`
+      [data-inset='0'] { inset: var(--spacing-0); }
+      [data-inset='0-5'] { inset: var(--spacing-0-5); }
+      [data-inset='1'] { inset: var(--spacing-1); }
+      [data-inset='1-5'] { inset: var(--spacing-1-5); }
+      [data-inset='2'] { inset: var(--spacing-2); }
+      [data-inset='2-5'] { inset: var(--spacing-2-5); }
+      [data-inset='3'] { inset: var(--spacing-3); }
+      [data-inset='4'] { inset: var(--spacing-4); }
+      [data-inset='5'] { inset: var(--spacing-5); }
+      [data-inset='6'] { inset: var(--spacing-6); }
+      [data-inset='8'] { inset: var(--spacing-8); }
+      [data-inset='12'] { inset: var(--spacing-12); }
+      [data-inset='16'] { inset: var(--spacing-16); }
+      [data-inset='auto'] { inset: var(--spacing-auto); }
+
       [data-top='0'] { top: var(--spacing-0); }
       [data-top='0-5'] { top: var(--spacing-0-5); }
       [data-top='1'] { top: var(--spacing-1); }
@@ -71,22 +86,22 @@ describe("PositionersUtilityGenerator", () => {
       [data-left='16'] { left: var(--spacing-16); }
       [data-left='auto'] { left: var(--spacing-auto); }
 
-      [data-inset='0'] { inset: var(--spacing-0); }
-      [data-inset='0-5'] { inset: var(--spacing-0-5); }
-      [data-inset='1'] { inset: var(--spacing-1); }
-      [data-inset='1-5'] { inset: var(--spacing-1-5); }
-      [data-inset='2'] { inset: var(--spacing-2); }
-      [data-inset='2-5'] { inset: var(--spacing-2-5); }
-      [data-inset='3'] { inset: var(--spacing-3); }
-      [data-inset='4'] { inset: var(--spacing-4); }
-      [data-inset='5'] { inset: var(--spacing-5); }
-      [data-inset='6'] { inset: var(--spacing-6); }
-      [data-inset='8'] { inset: var(--spacing-8); }
-      [data-inset='12'] { inset: var(--spacing-12); }
-      [data-inset='16'] { inset: var(--spacing-16); }
-      [data-inset='auto'] { inset: var(--spacing-auto); }
-
       @media (max-width: 768px) {
+        [data-md-inset='0'] { inset: var(--spacing-0); }
+        [data-md-inset='0-5'] { inset: var(--spacing-0-5); }
+        [data-md-inset='1'] { inset: var(--spacing-1); }
+        [data-md-inset='1-5'] { inset: var(--spacing-1-5); }
+        [data-md-inset='2'] { inset: var(--spacing-2); }
+        [data-md-inset='2-5'] { inset: var(--spacing-2-5); }
+        [data-md-inset='3'] { inset: var(--spacing-3); }
+        [data-md-inset='4'] { inset: var(--spacing-4); }
+        [data-md-inset='5'] { inset: var(--spacing-5); }
+        [data-md-inset='6'] { inset: var(--spacing-6); }
+        [data-md-inset='8'] { inset: var(--spacing-8); }
+        [data-md-inset='12'] { inset: var(--spacing-12); }
+        [data-md-inset='16'] { inset: var(--spacing-16); }
+        [data-md-inset='auto'] { inset: var(--spacing-auto); }
+
         [data-md-top='0'] { top: var(--spacing-0); }
         [data-md-top='0-5'] { top: var(--spacing-0-5); }
         [data-md-top='1'] { top: var(--spacing-1); }
@@ -146,21 +161,6 @@ describe("PositionersUtilityGenerator", () => {
         [data-md-left='12'] { left: var(--spacing-12); }
         [data-md-left='16'] { left: var(--spacing-16); }
         [data-md-left='auto'] { left: var(--spacing-auto); }
-
-        [data-md-inset='0'] { inset: var(--spacing-0); }
-        [data-md-inset='0-5'] { inset: var(--spacing-0-5); }
-        [data-md-inset='1'] { inset: var(--spacing-1); }
-        [data-md-inset='1-5'] { inset: var(--spacing-1-5); }
-        [data-md-inset='2'] { inset: var(--spacing-2); }
-        [data-md-inset='2-5'] { inset: var(--spacing-2-5); }
-        [data-md-inset='3'] { inset: var(--spacing-3); }
-        [data-md-inset='4'] { inset: var(--spacing-4); }
-        [data-md-inset='5'] { inset: var(--spacing-5); }
-        [data-md-inset='6'] { inset: var(--spacing-6); }
-        [data-md-inset='8'] { inset: var(--spacing-8); }
-        [data-md-inset='12'] { inset: var(--spacing-12); }
-        [data-md-inset='16'] { inset: var(--spacing-16); }
-        [data-md-inset='auto'] { inset: var(--spacing-auto); }
       }
     `);
     expect(generator.toTypeScript()).toEqualIgnoringWhitespace(`
@@ -182,6 +182,22 @@ describe("PositionersUtilityGenerator", () => {
     const generator = new PositionersUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
     expect(generator.css()).toEqualIgnoringWhitespace(`
+      [data-inset='0'] { inset: var(--spacing-0); }
+      [data-inset='0-5'] { inset: var(--spacing-0-5); }
+      [data-inset='1'] { inset: var(--spacing-1); }
+      [data-inset='1-5'] { inset: var(--spacing-1-5); }
+      [data-inset='2'] { inset: var(--spacing-2); }
+      [data-inset='2-5'] { inset: var(--spacing-2-5); }
+      [data-inset='3'] { inset: var(--spacing-3); }
+      [data-inset='4'] { inset: var(--spacing-4); }
+      [data-inset='5'] { inset: var(--spacing-5); }
+      [data-inset='6'] { inset: var(--spacing-6); }
+      [data-inset='8'] { inset: var(--spacing-8); }
+      [data-inset='12'] { inset: var(--spacing-12); }
+      [data-inset='16'] { inset: var(--spacing-16); }
+      [data-inset='auto'] { inset: var(--spacing-auto); }
+      [data-inset='huge'] { inset: var(--spacing-huge); }
+
       [data-top='0'] { top: var(--spacing-0); }
       [data-top='0-5'] { top: var(--spacing-0-5); }
       [data-top='1'] { top: var(--spacing-1); }
@@ -246,23 +262,23 @@ describe("PositionersUtilityGenerator", () => {
       [data-left='auto'] { left: var(--spacing-auto); }
       [data-left='huge'] { left: var(--spacing-huge); }
 
-      [data-inset='0'] { inset: var(--spacing-0); }
-      [data-inset='0-5'] { inset: var(--spacing-0-5); }
-      [data-inset='1'] { inset: var(--spacing-1); }
-      [data-inset='1-5'] { inset: var(--spacing-1-5); }
-      [data-inset='2'] { inset: var(--spacing-2); }
-      [data-inset='2-5'] { inset: var(--spacing-2-5); }
-      [data-inset='3'] { inset: var(--spacing-3); }
-      [data-inset='4'] { inset: var(--spacing-4); }
-      [data-inset='5'] { inset: var(--spacing-5); }
-      [data-inset='6'] { inset: var(--spacing-6); }
-      [data-inset='8'] { inset: var(--spacing-8); }
-      [data-inset='12'] { inset: var(--spacing-12); }
-      [data-inset='16'] { inset: var(--spacing-16); }
-      [data-inset='auto'] { inset: var(--spacing-auto); }
-      [data-inset='huge'] { inset: var(--spacing-huge); }
-
       @media (max-width: 768px) {
+        [data-md-inset='0'] { inset: var(--spacing-0); }
+        [data-md-inset='0-5'] { inset: var(--spacing-0-5); }
+        [data-md-inset='1'] { inset: var(--spacing-1); }
+        [data-md-inset='1-5'] { inset: var(--spacing-1-5); }
+        [data-md-inset='2'] { inset: var(--spacing-2); }
+        [data-md-inset='2-5'] { inset: var(--spacing-2-5); }
+        [data-md-inset='3'] { inset: var(--spacing-3); }
+        [data-md-inset='4'] { inset: var(--spacing-4); }
+        [data-md-inset='5'] { inset: var(--spacing-5); }
+        [data-md-inset='6'] { inset: var(--spacing-6); }
+        [data-md-inset='8'] { inset: var(--spacing-8); }
+        [data-md-inset='12'] { inset: var(--spacing-12); }
+        [data-md-inset='16'] { inset: var(--spacing-16); }
+        [data-md-inset='auto'] { inset: var(--spacing-auto); }
+        [data-md-inset='huge'] { inset: var(--spacing-huge); }
+
         [data-md-top='0'] { top: var(--spacing-0); }
         [data-md-top='0-5'] { top: var(--spacing-0-5); }
         [data-md-top='1'] { top: var(--spacing-1); }
@@ -326,22 +342,6 @@ describe("PositionersUtilityGenerator", () => {
         [data-md-left='16'] { left: var(--spacing-16); }
         [data-md-left='auto'] { left: var(--spacing-auto); }
         [data-md-left='huge'] { left: var(--spacing-huge); }
-
-        [data-md-inset='0'] { inset: var(--spacing-0); }
-        [data-md-inset='0-5'] { inset: var(--spacing-0-5); }
-        [data-md-inset='1'] { inset: var(--spacing-1); }
-        [data-md-inset='1-5'] { inset: var(--spacing-1-5); }
-        [data-md-inset='2'] { inset: var(--spacing-2); }
-        [data-md-inset='2-5'] { inset: var(--spacing-2-5); }
-        [data-md-inset='3'] { inset: var(--spacing-3); }
-        [data-md-inset='4'] { inset: var(--spacing-4); }
-        [data-md-inset='5'] { inset: var(--spacing-5); }
-        [data-md-inset='6'] { inset: var(--spacing-6); }
-        [data-md-inset='8'] { inset: var(--spacing-8); }
-        [data-md-inset='12'] { inset: var(--spacing-12); }
-        [data-md-inset='16'] { inset: var(--spacing-16); }
-        [data-md-inset='auto'] { inset: var(--spacing-auto); }
-        [data-md-inset='huge'] { inset: var(--spacing-huge); }
       }
     `);
     expect(generator.toTypeScript()).toEqualIgnoringWhitespace(`

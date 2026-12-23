@@ -6,12 +6,13 @@ import { UtilityGenerator } from "./template";
 export class PositionersUtilityGenerator extends UtilityGenerator {
   config: TokenConfigType;
 
+  /* Order matters: the generic side goes first, so the specific ones can override it. */
   private readonly sides = {
+    inset: ["inset"],
     top: ["top"],
     right: ["right"],
     bottom: ["bottom"],
     left: ["left"],
-    inset: ["inset"],
   };
 
   constructor(breakpointRegistry: BreakpointRegistry, SpacingTokenGenerator: SpacingTokenGenerator) {
