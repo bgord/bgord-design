@@ -6,16 +6,15 @@ import * as UtilityGenerators from "../src/utilities";
 const breakpoints = new BreakpointRegistry({ md: "768" });
 
 const AxisPlacementUtilityGenerator = new UtilityGenerators.AxisPlacementUtilityGenerator(breakpoints);
+const StackUtilityGenerator = new UtilityGenerators.StackUtilityGenerator(breakpoints);
 
-const generators = [AxisPlacementUtilityGenerator];
+const utilities = [AxisPlacementUtilityGenerator, StackUtilityGenerator];
 
-describe("GenerateTypes", async () => {
+describe("GenerateTypes", () => {
   test("process", async () => {
-    // @ts-expect-error Partial access
-    using _ = spyOn(Bun, "file").mockImplementation(() => ({}));
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 
-    await GenerateTypes.process(generators);
+    await GenerateTypes.process(utilities);
 
     expect(bunWrite.mock.calls[0]?.[0]).toEqual("dist/index.d.ts");
     expect(bunWrite.mock.calls[0]?.[1]).toEqualIgnoringWhitespace(`
@@ -29,6 +28,8 @@ describe("GenerateTypes", async () => {
           "data-cross"?: "start" | "end" | "center" | "baseline" | "stretch";
           "data-md-main"?: "start" | "end" | "around" | "evenly" | "between" | "center";
           "data-md-cross"?: "start" | "end" | "center" | "baseline" | "stretch";
+          "data-stack"?: "x" | "y";
+          "data-md-stack"?: "x" | "y";
           "data-animation"?: "grow-fade-in" | "shrink-fade-out";
           "data-interaction"?: "grow" | "rotate-into-focus" | "subtle-scale";
         }

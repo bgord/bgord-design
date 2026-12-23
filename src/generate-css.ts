@@ -1,49 +1,47 @@
 import type { TokenGenerator } from "./tokens/template";
 import type { UtilityGenerator } from "./utilities/template";
 
+const COMPONENTS = [
+  "src/ui/button.css",
+  "src/ui/field.css",
+  "src/ui/input.css",
+  "src/ui/textarea.css",
+  "src/ui/select.css",
+  "src/ui/prose.css",
+  "src/ui/visually-hidden.css",
+  "src/ui/card.css",
+  "src/ui/badge.css",
+  "src/ui/link.css",
+  "src/ui/checkbox.css",
+  "src/ui/range.css",
+  "src/ui/progress-bar.css",
+];
+
+const EFFECTS = [
+  "src/animations/grow-fade-in.css",
+  "src/animations/shrink-fade-out.css",
+  "src/interactions/grow.css",
+  "src/interactions/rotate-into-focus.css",
+  "src/interactions/subtle-scale.css",
+];
+
 export class GenerateCSS {
   static async process(tokens: ReadonlyArray<TokenGenerator>, utilities: ReadonlyArray<UtilityGenerator>) {
-    let output = `@import "../src/normalize.css" layer(reset);\n\n`;
+    const output = [
+      '@import "../src/normalize.css" layer(reset);',
+      `:root {\n${tokens.map((token) => token.getTokens()).join("")}}`,
+      /* defaults.css declares its own `@layer defaults` block. */
+      await GenerateCSS.read(["src/defaults.css"]),
+      `@layer components {\n${await GenerateCSS.read(COMPONENTS)}}`,
+      `@layer utilities {\n${await GenerateCSS.read(EFFECTS)}${utilities.map((utility) => utility.css()).join("")}}`,
+    ];
 
-    output += ":root {\n";
-    for (const token of tokens) {
-      output += token.getTokens();
-    }
-    output += "}\n\n";
+    await Bun.write("dist/main.css", output.join("\n\n"));
+  }
 
-    /* defaults.css declares its own `@layer defaults` block. */
-    output += await Bun.file("src/defaults.css").text();
-    output += "\n\n";
+  private static async read(paths: ReadonlyArray<string>): Promise<string> {
+    const files = await Promise.all(paths.map((path) => Bun.file(path).text()));
 
-    output += "@layer components {\n";
-    output += await Bun.file("src/ui/button.css").text();
-    output += await Bun.file("src/ui/field.css").text();
-    output += await Bun.file("src/ui/input.css").text();
-    output += await Bun.file("src/ui/textarea.css").text();
-    output += await Bun.file("src/ui/select.css").text();
-    output += await Bun.file("src/ui/prose.css").text();
-    output += await Bun.file("src/ui/visually-hidden.css").text();
-    output += await Bun.file("src/ui/card.css").text();
-    output += await Bun.file("src/ui/badge.css").text();
-    output += await Bun.file("src/ui/link.css").text();
-    output += await Bun.file("src/ui/checkbox.css").text();
-    output += await Bun.file("src/ui/range.css").text();
-    output += await Bun.file("src/ui/progress-bar.css").text();
-    output += "}\n\n";
-
-    output += "@layer utilities {\n";
-    output += await Bun.file("src/animations/grow-fade-in.css").text();
-    output += await Bun.file("src/animations/shrink-fade-out.css").text();
-
-    output += await Bun.file("src/interactions/grow.css").text();
-    output += await Bun.file("src/interactions/rotate-into-focus.css").text();
-    output += await Bun.file("src/interactions/subtle-scale.css").text();
-
-    for (const utility of utilities) {
-      output += utility.css();
-    }
-    output += "}\n\n";
-
-    await Bun.write("dist/main.css", output);
+    return files.join("");
   }
 }

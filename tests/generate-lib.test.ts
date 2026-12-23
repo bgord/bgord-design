@@ -3,16 +3,15 @@ import { GenerateLib } from "../src/generate-lib";
 import * as TokensGenerators from "../src/tokens";
 
 const BackdropsTokenGenerator = new TokensGenerators.BackdropsTokenGenerator();
+const FocusRingTokenGenerator = new TokensGenerators.FocusRingTokenGenerator();
 
-const generators = [BackdropsTokenGenerator];
+const tokens = [BackdropsTokenGenerator, FocusRingTokenGenerator];
 
-describe("GenerateLib", async () => {
+describe("GenerateLib", () => {
   test("process", async () => {
-    // @ts-expect-error Partial access
-    using _ = spyOn(Bun, "file").mockImplementation(() => ({}));
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 
-    await GenerateLib.process(generators);
+    await GenerateLib.process(tokens);
 
     expect(bunWrite.mock.calls[0]?.[0]).toEqual("dist/lib.ts");
     expect(bunWrite.mock.calls[0]?.[1]).toEqualIgnoringWhitespace(`
@@ -25,6 +24,14 @@ describe("GenerateLib", async () => {
       } as const;
 
       export type BackdropsTokenType = keyof typeof BackdropsTokens;
+
+      export const FocusRingTokens = {
+        "focus-ring-brand": "var(--color-brand-500)",
+        "focus-ring-neutral": "var(--color-neutral-300)",
+        "focus-ring-danger": "var(--color-danger-200)"
+      } as const;
+
+      export type FocusRingTokenType = keyof typeof FocusRingTokens;
     `);
   });
 });

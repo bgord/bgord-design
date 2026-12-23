@@ -8,23 +8,18 @@ export class GenerateTypes {
 
     const animations = ["grow-fade-in", "shrink-fade-out"].map((animation) => `"${animation}"`).join(" | ");
 
-    let types = `
+    const types = `
       export * from "./lib";
 
       export {};
 
       import "react";
       declare module "react" { interface HTMLAttributes<T> {
+        ${utilities.map((utility) => utility.toTypeScript()).join("")}
+        "data-animation"?: ${animations};
+        "data-interaction"?: ${interactions};
+      }}
     `;
-
-    for (const utility of utilities) {
-      types += utility.toTypeScript();
-    }
-
-    types += `"data-animation"?: ${animations};`;
-    types += `"data-interaction"?: ${interactions};`;
-
-    types += "}}";
 
     await Bun.write("dist/index.d.ts", types);
   }

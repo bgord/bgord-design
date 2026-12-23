@@ -7,18 +7,20 @@ import * as UtilityGenerators from "../src/utilities";
 const breakpoints = new BreakpointRegistry({ md: "768" });
 
 const BackdropsTokenGenerator = new TokensGenerators.BackdropsTokenGenerator();
+const FocusRingTokenGenerator = new TokensGenerators.FocusRingTokenGenerator();
 const AxisPlacementUtilityGenerator = new UtilityGenerators.AxisPlacementUtilityGenerator(breakpoints);
+const StackUtilityGenerator = new UtilityGenerators.StackUtilityGenerator(breakpoints);
 
-const generators = [BackdropsTokenGenerator];
-const tokens = [AxisPlacementUtilityGenerator];
+const tokens = [BackdropsTokenGenerator, FocusRingTokenGenerator];
+const utilities = [AxisPlacementUtilityGenerator, StackUtilityGenerator];
 
-describe("GenerateCSS", async () => {
+describe("GenerateCSS", () => {
   test("process", async () => {
     // @ts-expect-error Partial access
     using bunFile = spyOn(Bun, "file").mockImplementation(() => ({ text: () => "" }));
     using bunWrite = spyOn(Bun, "write").mockImplementation(jest.fn());
 
-    await GenerateCSS.process(generators, tokens);
+    await GenerateCSS.process(tokens, utilities);
 
     expect(bunFile.mock.calls.map((call) => String(call[0]))).toEqual([
       "src/defaults.css",
@@ -55,6 +57,9 @@ describe("GenerateCSS", async () => {
         --backdrop-medium: rgba(0 0 0 / 0.6);
         --backdrop-strong: rgba(0 0 0 / 0.75);
         --backdrop-stronger: rgba(0 0 0 / 0.85);
+        --focus-ring-brand: var(--color-brand-500);
+        --focus-ring-neutral: var(--color-neutral-300);
+        --focus-ring-danger: var(--color-danger-200);
       }
 
       @layer components {}
@@ -86,6 +91,14 @@ describe("GenerateCSS", async () => {
           [data-md-cross='center'] { align-items: center; }
           [data-md-cross='baseline'] { align-items: baseline; }
           [data-md-cross='stretch'] { align-items: stretch; }
+        }
+
+        [data-stack='x'] { display: flex; flex-direction: row; align-items: center; }
+        [data-stack='y'] { display: flex; flex-direction: column; }
+
+        @media (max-width: 768px) {
+          [data-md-stack='x'] { display: flex; flex-direction: row; align-items: center; }
+          [data-md-stack='y'] { display: flex; flex-direction: column; }
         }
       }
     `);
