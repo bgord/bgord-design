@@ -38,17 +38,6 @@ src/
 │   ├── rotate-into-focus.css
 │   └── subtle-scale.css
 ├── normalize.css
-├── rules
-│   ├── button-empty-content.css
-│   ├── button-icon-title.css
-│   ├── focusable-hidden-element.css
-│   ├── image-alt.css
-│   ├── input-missing-id.css
-│   ├── input-missing-name.css
-│   ├── invalid-list-element.css
-│   ├── link-empty-href.css
-│   ├── target-blank-referer.css
-│   └── title-truncate.css
 ├── state-registry.ts
 ├── tokens
 │   ├── alpha-token-generator.ts

@@ -20,8 +20,7 @@
   ],
   "scripts": {
     "build": "bash scripts/package-build.sh",
-    "postbuild": "bash scripts/prepare-css-files.sh",
-    "prepublish": "bash scripts/prepare-css-files.sh"
+    "postbuild": "bash scripts/prepare-css-files.sh"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "9.1.0",
