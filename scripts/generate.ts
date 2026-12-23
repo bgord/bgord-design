@@ -59,204 +59,92 @@ void (async function main() {
     FocusRingTokenGenerator,
   ];
 
-  const BackdropUtilityGenerator = new UtilityGenerators.BackdropUtilityGenerator(
-    breakpointRegistry,
-    BackdropsTokenGenerator,
-  );
-  const BorderWidthUtilityGenerator = new UtilityGenerators.BorderWidthUtilityGenerator(
-    breakpointRegistry,
-    BorderWidthTokenGenerator,
-  );
-  const BorderStyleUtilityGenerator = new UtilityGenerators.BorderStyleUtilityGenerator(
-    breakpointRegistry,
-    BorderStyleTokenGenerator,
-  );
-  const FontFamilyUtilityGenerator = new UtilityGenerators.FontFamilyUtilityGenerator(
-    breakpointRegistry,
-    FontFamilyTokenGenerator,
-  );
-  const FontSizeUtilityGenerator = new UtilityGenerators.FontSizeUtilityGenerator(
-    breakpointRegistry,
-    FontSizeTokenGenerator,
-  );
-  const FontWeightUtilityGenerator = new UtilityGenerators.FontWeightUtilityGenerator(
-    breakpointRegistry,
-    FontWeightTokenGenerator,
-  );
-  const LetterSpacingUtilityGenerator = new UtilityGenerators.LetterSpacingUtilityGenerator(
-    breakpointRegistry,
-    LetterSpacingTokenGenerator,
-  );
-  const LineHeightUtilityGenerator = new UtilityGenerators.LineHeightUtilityGenerator(
-    breakpointRegistry,
-    LineHeightTokenGenerator,
-  );
-  const OpacityUtilityGenerator = new UtilityGenerators.OpacityUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true, active: true }),
-    OpacityTokenGenerator,
-  );
-  const RadiusUtilityGenerator = new UtilityGenerators.RadiusUtilityGenerator(
-    breakpointRegistry,
-    RadiusTokenGenerator,
-  );
-  const ShadowUtilityGenerator = new UtilityGenerators.ShadowUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true, active: true }),
-    ShadowTokenGenerator,
-  );
-  const ZIndexUtilityGenerator = new UtilityGenerators.ZIndexUtilityGenerator(
-    breakpointRegistry,
-    ZIndexTokenGenerator,
-  );
-  const FontColorUtilityGenerator = new UtilityGenerators.FontColorUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true }),
-    GrayscaleTokenGenerator,
-    BrandTokenGenerator,
-    PositiveTokenGenerator,
-    DangerTokenGenerator,
-    WarningTokenGenerator,
-  );
-  const BackgroundUtilityGenerator = new UtilityGenerators.BackgroundUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true }),
-    GrayscaleTokenGenerator,
-    BrandTokenGenerator,
-    PositiveTokenGenerator,
-    DangerTokenGenerator,
-    WarningTokenGenerator,
-    AlphaTokenGenerator,
-  );
-  const BorderColorUtilityGenerator = new UtilityGenerators.BorderColorUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true }),
-    GrayscaleTokenGenerator,
-    BrandTokenGenerator,
-    PositiveTokenGenerator,
-    DangerTokenGenerator,
-    WarningTokenGenerator,
-    AlphaTokenGenerator,
-  );
-  const PaddingUtilityGenerator = new UtilityGenerators.PaddingUtilityGenerator(
-    breakpointRegistry,
-    SpacingTokenGenerator,
-  );
-  const MarginUtilityGenerator = new UtilityGenerators.MarginUtilityGenerator(
-    breakpointRegistry,
-    SpacingTokenGenerator,
-  );
-  const GapUtilityGenerator = new UtilityGenerators.GapUtilityGenerator(
-    breakpointRegistry,
-    SpacingTokenGenerator,
-  );
-  const PositionersUtilityGenerator = new UtilityGenerators.PositionersUtilityGenerator(
-    breakpointRegistry,
-    SpacingTokenGenerator,
-  );
-  const MaxWidthUtilityGenerator = new UtilityGenerators.MaxWidthUtilityGenerator(
-    breakpointRegistry,
-    BreakpointTokenGenerator,
-  );
-  const MaxHeightUtilityGenerator = new UtilityGenerators.MaxHeightUtilityGenerator(
-    breakpointRegistry,
-    BreakpointTokenGenerator,
-  );
-  const DisplayUtilityGenerator = new UtilityGenerators.DisplayUtilityGenerator(breakpointRegistry);
-  const CursorUtilityGenerator = new UtilityGenerators.CursorUtilityGenerator(
-    breakpointRegistry,
-    new StateRegistry({ hover: true, focus: true }),
-  );
-  const ObjectFitUtilityGenerator = new UtilityGenerators.ObjectFitUtilityGenerator(breakpointRegistry);
-  const PositionUtilityGenerator = new UtilityGenerators.PositionUtilityGenerator(breakpointRegistry);
-  const RotateUtilityGenerator = new UtilityGenerators.RotateUtilityGenerator(breakpointRegistry);
-  const ObjectPositionUtilityGenerator = new UtilityGenerators.ObjectPositionUtilityGenerator(
-    breakpointRegistry,
-  );
-  const PointerEventUtilityGenerator = new UtilityGenerators.PointerEventUtilityGenerator(breakpointRegistry);
-  const OverflowUtilityGenerator = new UtilityGenerators.OverflowUtilityGenerator(breakpointRegistry);
-  const FlexDirectionUtilityGenerator = new UtilityGenerators.FlexDirectionUtilityGenerator(
-    breakpointRegistry,
-  );
-  const AxisPlacementUtilityGenerator = new UtilityGenerators.AxisPlacementUtilityGenerator(
-    breakpointRegistry,
-  );
-  const FlexGrowUtilityGenerator = new UtilityGenerators.FlexGrowUtilityGenerator(breakpointRegistry);
-  const FlexShrinkUtilityGenerator = new UtilityGenerators.FlexShrinkUtilityGenerator(breakpointRegistry);
-  const FlexBasisUtilityGenerator = new UtilityGenerators.FlexBasisUtilityGenerator(breakpointRegistry);
-  const FlexWrapUtilityGenerator = new UtilityGenerators.FlexWrapUtilityGenerator(breakpointRegistry);
-  const TransformUtilityGenerator = new UtilityGenerators.TransformUtilityGenerator(breakpointRegistry);
-  const WidthUtilityGenerator = new UtilityGenerators.WidthUtilityGenerator(breakpointRegistry);
-  const HeightUtilityGenerator = new UtilityGenerators.HeightUtilityGenerator(breakpointRegistry);
-  const MinHeightUtilityGenerator = new UtilityGenerators.MinHeightUtilityGenerator(breakpointRegistry);
-  const MinWidthUtilityGenerator = new UtilityGenerators.MinWidthUtilityGenerator(breakpointRegistry);
-  const SizeUtilityGenerator = new UtilityGenerators.SizeUtilityGenerator(
-    breakpointRegistry,
-    SizeTokenGenerator,
-  );
-  const StackUtilityGenerator = new UtilityGenerators.StackUtilityGenerator(breakpointRegistry);
-  const SelfUtilityGenerator = new UtilityGenerators.SelfPlacementUtilityGenerator(breakpointRegistry);
-  const FocusRingUtilityGenerator = new UtilityGenerators.FocusRingUtilityGenerator(
-    breakpointRegistry,
-    FocusRingTokenGenerator,
-  );
-  const FocusRingOffsetUtilityGenerator = new UtilityGenerators.FocusRingOffsetUtilityGenerator(
-    breakpointRegistry,
-  );
+  const hoverFocus = new StateRegistry({ hover: true, focus: true });
+  const hoverFocusActive = new StateRegistry({ hover: true, focus: true, active: true });
 
   const generators = [
-    StackUtilityGenerator,
-    DisplayUtilityGenerator,
-    FlexDirectionUtilityGenerator,
-    FlexWrapUtilityGenerator,
-    AxisPlacementUtilityGenerator,
-    SelfUtilityGenerator,
-    GapUtilityGenerator,
-    FlexGrowUtilityGenerator,
-    FlexShrinkUtilityGenerator,
-    FlexBasisUtilityGenerator,
+    new UtilityGenerators.StackUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.DisplayUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.FlexDirectionUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.FlexWrapUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.AxisPlacementUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.SelfPlacementUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.GapUtilityGenerator(breakpointRegistry, SpacingTokenGenerator),
+    new UtilityGenerators.FlexGrowUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.FlexShrinkUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.FlexBasisUtilityGenerator(breakpointRegistry),
 
-    PositionUtilityGenerator,
-    PositionersUtilityGenerator,
+    new UtilityGenerators.PositionUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.PositionersUtilityGenerator(breakpointRegistry, SpacingTokenGenerator),
 
-    SizeUtilityGenerator,
-    HeightUtilityGenerator,
-    WidthUtilityGenerator,
-    MinHeightUtilityGenerator,
-    MinWidthUtilityGenerator,
-    MaxHeightUtilityGenerator,
-    MaxWidthUtilityGenerator,
+    new UtilityGenerators.SizeUtilityGenerator(breakpointRegistry, SizeTokenGenerator),
+    new UtilityGenerators.HeightUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.WidthUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.MinHeightUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.MinWidthUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.MaxHeightUtilityGenerator(breakpointRegistry, BreakpointTokenGenerator),
+    new UtilityGenerators.MaxWidthUtilityGenerator(breakpointRegistry, BreakpointTokenGenerator),
 
-    MarginUtilityGenerator,
-    PaddingUtilityGenerator,
+    new UtilityGenerators.MarginUtilityGenerator(breakpointRegistry, SpacingTokenGenerator),
+    new UtilityGenerators.PaddingUtilityGenerator(breakpointRegistry, SpacingTokenGenerator),
 
-    FontFamilyUtilityGenerator,
-    FontColorUtilityGenerator,
-    FontSizeUtilityGenerator,
-    FontWeightUtilityGenerator,
-    LetterSpacingUtilityGenerator,
-    LineHeightUtilityGenerator,
+    new UtilityGenerators.FontFamilyUtilityGenerator(breakpointRegistry, FontFamilyTokenGenerator),
+    new UtilityGenerators.FontColorUtilityGenerator(
+      breakpointRegistry,
+      hoverFocus,
+      GrayscaleTokenGenerator,
+      BrandTokenGenerator,
+      PositiveTokenGenerator,
+      DangerTokenGenerator,
+      WarningTokenGenerator,
+    ),
+    new UtilityGenerators.FontSizeUtilityGenerator(breakpointRegistry, FontSizeTokenGenerator),
+    new UtilityGenerators.FontWeightUtilityGenerator(breakpointRegistry, FontWeightTokenGenerator),
+    new UtilityGenerators.LetterSpacingUtilityGenerator(breakpointRegistry, LetterSpacingTokenGenerator),
+    new UtilityGenerators.LineHeightUtilityGenerator(breakpointRegistry, LineHeightTokenGenerator),
 
-    BackgroundUtilityGenerator,
-    BackdropUtilityGenerator,
+    new UtilityGenerators.BackgroundUtilityGenerator(
+      breakpointRegistry,
+      hoverFocus,
+      GrayscaleTokenGenerator,
+      BrandTokenGenerator,
+      PositiveTokenGenerator,
+      DangerTokenGenerator,
+      WarningTokenGenerator,
+      AlphaTokenGenerator,
+    ),
+    new UtilityGenerators.BackdropUtilityGenerator(breakpointRegistry, BackdropsTokenGenerator),
 
-    BorderColorUtilityGenerator,
-    BorderWidthUtilityGenerator,
-    BorderStyleUtilityGenerator,
-    RadiusUtilityGenerator,
+    new UtilityGenerators.BorderColorUtilityGenerator(
+      breakpointRegistry,
+      hoverFocus,
+      GrayscaleTokenGenerator,
+      BrandTokenGenerator,
+      PositiveTokenGenerator,
+      DangerTokenGenerator,
+      WarningTokenGenerator,
+      AlphaTokenGenerator,
+    ),
+    new UtilityGenerators.BorderWidthUtilityGenerator(breakpointRegistry, BorderWidthTokenGenerator),
+    new UtilityGenerators.BorderStyleUtilityGenerator(breakpointRegistry, BorderStyleTokenGenerator),
+    new UtilityGenerators.RadiusUtilityGenerator(breakpointRegistry, RadiusTokenGenerator),
 
-    CursorUtilityGenerator,
-    PointerEventUtilityGenerator,
-    ObjectFitUtilityGenerator,
-    ObjectPositionUtilityGenerator,
-    OpacityUtilityGenerator,
-    FocusRingUtilityGenerator,
-    FocusRingOffsetUtilityGenerator,
-    ZIndexUtilityGenerator,
-    ShadowUtilityGenerator,
-    RotateUtilityGenerator,
-    OverflowUtilityGenerator,
-    TransformUtilityGenerator,
+    new UtilityGenerators.CursorUtilityGenerator(breakpointRegistry, hoverFocus),
+    new UtilityGenerators.PointerEventUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.ObjectFitUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.ObjectPositionUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.OpacityUtilityGenerator(
+      breakpointRegistry,
+      hoverFocusActive,
+      OpacityTokenGenerator,
+    ),
+    new UtilityGenerators.FocusRingUtilityGenerator(breakpointRegistry, FocusRingTokenGenerator),
+    new UtilityGenerators.FocusRingOffsetUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.ZIndexUtilityGenerator(breakpointRegistry, ZIndexTokenGenerator),
+    new UtilityGenerators.ShadowUtilityGenerator(breakpointRegistry, hoverFocusActive, ShadowTokenGenerator),
+    new UtilityGenerators.RotateUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.OverflowUtilityGenerator(breakpointRegistry),
+    new UtilityGenerators.TransformUtilityGenerator(breakpointRegistry),
   ];
 
   await GenerateCSS.process(tokens, generators);
