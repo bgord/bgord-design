@@ -14,12 +14,12 @@ export class FocusRingUtilityGenerator extends UtilityGenerator {
 
   css() {
     return this.responsive((prefix) =>
-      Object.entries(this.config).map(
-        ([variable, value]) =>
+      Object.keys(this.config).map(
+        (variable) =>
           new CssRuleRegular(
             `[data-${prefix}focus-ring='${variable.replace("focus-ring-", "")}']:focus-visible`,
             {
-              outline: `var(--border-width-thin) var(--border-style-solid) ${value}`,
+              outline: `var(--border-width-thin) var(--border-style-solid) var(--${variable})`,
               "outline-offset": "var(--border-width-thin)",
             },
           ),
