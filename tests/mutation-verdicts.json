@@ -7,19 +7,9 @@
       "note": "src/css-purge.ts - CLI entry invocation, only reachable by spawning the CLI process"
     },
     {
-      "review_key": "417bc7a7397f4e79",
-      "verdict": "equivalent",
-      "note": "src/generate-css.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
-    },
-    {
       "review_key": "66fd7a57b78e972a",
       "verdict": "equivalent",
       "note": "src/tokens/template.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
-    },
-    {
-      "review_key": "928ba97819b18bd2",
-      "verdict": "equivalent",
-      "note": "src/utilities/axis-placement-utility-generator.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
     },
     {
       "review_key": "a81e7326b1d556e2",
@@ -27,54 +17,19 @@
       "note": "src/utilities/css-rule.strategy.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
     },
     {
-      "review_key": "9353f7ca99f053ea",
+      "review_key": "83c2cd6515fa88a4",
       "verdict": "equivalent",
-      "note": "src/utilities/css-rule.strategy.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
+      "note": "src/generate-css.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
     },
     {
-      "review_key": "35d5f2a08ad18692",
+      "review_key": "f4030e900e960da7",
       "verdict": "equivalent",
-      "note": "src/utilities/stack-utility-generator.ts - config value never read, only the key is used"
+      "note": "src/utilities/axis-placement-utility-generator.ts - whitespace-only separator, CSS and TypeScript output mean the same without it"
     },
     {
-      "review_key": "dcc3cab459f04511",
+      "review_key": "9446cb971a45db4c",
       "verdict": "equivalent",
-      "note": "src/utilities/stack-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "2831d6ff4b3de50a",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "4de64303335f9ca7",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "c11969ab58ef659b",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "c9dec550a0d91ef2",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "d5b25c0c1899826d",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "cd85d5526aee64dc",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
-    },
-    {
-      "review_key": "a2477300769608f0",
-      "verdict": "equivalent",
-      "note": "src/utilities/transform-utility-generator.ts - config value never read, only the key is used"
+      "note": "src/utilities/template.ts - default token prefix, removing a prefix no key contains is a no-op"
     }
   ]
 }
