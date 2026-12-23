@@ -19,8 +19,7 @@
     "dist/**/*"
   ],
   "scripts": {
-    "build": "bash scripts/package-build.sh",
-    "postbuild": "bash scripts/prepare-css-files.sh"
+    "build": "bash scripts/package-build.sh"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "9.1.0",
