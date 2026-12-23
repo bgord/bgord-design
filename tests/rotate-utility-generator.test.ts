@@ -8,7 +8,6 @@ describe("RotateUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new RotateUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Rotate utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-rotate='0'] { transform: rotate(0deg); }
       [data-rotate='90'] { transform: rotate(90deg); }

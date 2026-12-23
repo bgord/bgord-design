@@ -10,7 +10,6 @@ describe("PaddingUtilityGenerator", () => {
     const SpacingTokenGenerator = new Tokens.SpacingTokenGenerator();
     const generator = new PaddingUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
-    expect(generator.name).toEqual("Padding utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-p='0'] { padding: var(--spacing-0); }
       [data-p='0-5'] { padding: var(--spacing-0-5); }

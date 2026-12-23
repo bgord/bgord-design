@@ -13,8 +13,15 @@ export class StateRegistry {
     return Object.entries(this.registry);
   }
 
-  scope(state: string, rules: Array<CssRuleStrategy>): Array<CssRuleStrategy> {
-    if (state !== "hover") return rules;
-    return [new CssRuleMedia("(hover: hover)", rules)];
+  stateful(
+    render: (prefix: string, pseudo: string) => ReadonlyArray<CssRuleStrategy>,
+  ): ReadonlyArray<CssRuleStrategy> {
+    const states = this.entries.flatMap(([state, pseudo]) => {
+      const rules = render(`${state}-`, pseudo);
+
+      return state === "hover" ? [new CssRuleMedia("(hover: hover)", rules)] : rules;
+    });
+
+    return [...render("", ""), ...states];
   }
 }

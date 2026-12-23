@@ -10,7 +10,6 @@ describe("SizeUtilityGenerator", () => {
     const tokenGenerator = new SizeTokenGenerator();
     const generator = new SizeUtilityGenerator(breakpoints, tokenGenerator);
 
-    expect(generator.name).toEqual("Size utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-size='xs'] { height: var(--size-xs); width: var(--size-xs); }
       [data-size='sm'] { height: var(--size-sm); width: var(--size-sm); }

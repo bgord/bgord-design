@@ -8,7 +8,6 @@ describe("StackUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new StackUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Stack utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-stack='x'] { display: flex; flex-direction: row; align-items: center; }
       [data-stack='y'] { display: flex; flex-direction: column; }

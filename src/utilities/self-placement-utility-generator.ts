@@ -1,4 +1,3 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
 import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
@@ -12,48 +11,15 @@ export class SelfPlacementUtilityGenerator extends UtilityGenerator {
     baseline: "baseline",
   };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Self placement utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleRegular> = [];
-
-    for (const [key, value] of config) {
-      regular.push(new CssRuleRegular(`[data-self='${key}']`, { "align-self": value }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(new CssRuleRegular(`[data-${name}-self='${key}']`, { "align-self": value }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.config).map(
+        ([key, value]) => new CssRuleRegular(`[data-${prefix}self='${key}']`, { "align-self": value }),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["self", ...this.breakpointRegistry.entries.map(([name]) => `${name}-self`)],
-      type,
-    );
+    return this.attributes(["self"], this.union(this.config));
   }
 }

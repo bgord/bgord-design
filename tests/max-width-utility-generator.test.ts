@@ -10,7 +10,6 @@ describe("MaxWidthUtilityGenerator", () => {
     const BreakpointTokenGenerator = new Tokens.BreakpointTokenGenerator(breakpoints);
     const generator = new MaxWidthUtilityGenerator(breakpoints, BreakpointTokenGenerator);
 
-    expect(generator.name).toEqual("Max width utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-maxw='100%'] { max-width: 100%; }
       [data-maxw='unset'] { max-width: unset; }

@@ -10,7 +10,6 @@ describe("FontFamilyUtilityGenerator", () => {
     const FontFamilyTokenGenerator = new Tokens.FontFamilyTokenGenerator();
     const generator = new FontFamilyUtilityGenerator(breakpoints, FontFamilyTokenGenerator);
 
-    expect(generator.name).toEqual("Font-family utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-ff='sans'] { font-family: var(--font-family-sans); }
       [data-ff='serif'] { font-family: var(--font-family-serif); }

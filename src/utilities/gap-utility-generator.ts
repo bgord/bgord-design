@@ -1,59 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { SpacingTokenGenerator } from "../tokens/spacing-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class GapUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    SpacingTokenGenerator: SpacingTokenGenerator,
-  ) {
-    super("Gap utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, SpacingTokenGenerator: SpacingTokenGenerator) {
+    super(breakpointRegistry);
     this.config = SpacingTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-
-      regular.push(new CssRuleRegular(`[data-gap='${key}']`, { gap: `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-
-        responsive.push(new CssRuleRegular(`[data-${name}-gap='${key}']`, { gap: `var(--${variable})` }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("spacing-", ["gap"], (key) => `[data-${prefix}gap='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("spacing-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(["gap", ...this.breakpointRegistry.entries.map(([name]) => `${name}-gap`)], type);
+    return this.attributes(["gap"], this.union(this.config, "spacing-"));
   }
 }

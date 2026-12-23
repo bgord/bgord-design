@@ -1,167 +1,36 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { SpacingTokenGenerator } from "../tokens/spacing-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class MarginUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    SpacingTokenGenerator: SpacingTokenGenerator,
-  ) {
-    super("Margin utilities");
+  /* Order matters: the generic side goes first, so the specific ones can override it. */
+  private readonly sides = {
+    m: ["margin"],
+    mx: ["margin-left", "margin-right"],
+    my: ["margin-top", "margin-bottom"],
+    mt: ["margin-top"],
+    mr: ["margin-right"],
+    mb: ["margin-bottom"],
+    ml: ["margin-left"],
+  };
+
+  constructor(breakpointRegistry: BreakpointRegistry, SpacingTokenGenerator: SpacingTokenGenerator) {
+    super(breakpointRegistry);
     this.config = SpacingTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    /* It is important to output the utils in this order,
-       so the m is extendable by mx/my,
-       and mx/my are extendable by mt/mr/mb/ml.
-    */
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-m='${key}']`, { margin: `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(
-        new CssRuleRegular(`[data-mx='${key}']`, {
-          "margin-left": `var(--${variable})`,
-          "margin-right": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(
-        new CssRuleRegular(`[data-my='${key}']`, {
-          "margin-top": `var(--${variable})`,
-          "margin-bottom": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-mt='${key}']`, { "margin-top": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-mr='${key}']`, { "margin-right": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-mb='${key}']`, { "margin-bottom": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-ml='${key}']`, { "margin-left": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(new CssRuleRegular(`[data-${name}-m='${key}']`, { margin: `var(--${variable})` }));
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-mx='${key}']`, {
-            "margin-left": `var(--${variable})`,
-            "margin-right": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-my='${key}']`, {
-            "margin-top": `var(--${variable})`,
-            "margin-bottom": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-mt='${key}']`, { "margin-top": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-mr='${key}']`, { "margin-right": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-mb='${key}']`, { "margin-bottom": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-ml='${key}']`, { "margin-left": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.sides).flatMap(([side, properties]) =>
+        this.tokenRules("spacing-", properties, (key) => `[data-${prefix}${side}='${key}']`),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("spacing-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      [
-        "m",
-        "mx",
-        "my",
-        "mt",
-        "mr",
-        "mb",
-        "ml",
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-m`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mx`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-my`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mt`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mr`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-mb`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-ml`),
-      ],
-      type,
-    );
+    return this.attributes(Object.keys(this.sides), this.union(this.config, "spacing-"));
   }
 }

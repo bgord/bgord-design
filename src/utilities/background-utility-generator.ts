@@ -5,15 +5,15 @@ import type { BrandTokenGenerator } from "../tokens/brand-token-generator";
 import type { DangerTokenGenerator } from "../tokens/danger-token-generator";
 import type { GrayscaleTokenGenerator } from "../tokens/grayscale-token-generator";
 import type { PositiveTokenGenerator } from "../tokens/positive-token-generator";
+import type { TokenConfigType } from "../tokens/template";
 import type { WarningTokenGenerator } from "../tokens/warning-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class BackgroundUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
   constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
+    breakpointRegistry: BreakpointRegistry,
     readonly stateRegistry: StateRegistry,
     GrayscaleTokenGenerator: GrayscaleTokenGenerator,
     BrandTokenGenerator: BrandTokenGenerator,
@@ -22,7 +22,7 @@ export class BackgroundUtilityGenerator extends UtilityGenerator {
     WarningTokenGenerator: WarningTokenGenerator,
     AlphaTokenGenerator: AlphaTokenGenerator,
   ) {
-    super("Background utilities");
+    super(breakpointRegistry);
     this.config = {
       ...GrayscaleTokenGenerator.getConfig(),
       ...BrandTokenGenerator.getConfig(),
@@ -34,87 +34,17 @@ export class BackgroundUtilityGenerator extends UtilityGenerator {
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(new CssRuleRegular(`[data-bg='${key}']`, { background: `var(--${variable})` }));
-    }
-
-    for (const [state, selector] of this.stateRegistry.entries) {
-      const stateful: Array<CssRuleStrategy> = [];
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        stateful.push(
-          new CssRuleRegular(`[data-${state}-bg='${key}']${selector}`, { background: `var(--${variable})` }),
-        );
-      }
-
-      regular.push(...this.stateRegistry.scope(state, stateful));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleStrategy> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bg='${key}']`, { background: `var(--${variable})` }),
-        );
-      }
-
-      for (const [state, selector] of this.stateRegistry.entries) {
-        const stateful: Array<CssRuleStrategy> = [];
-
-        for (const variable of config) {
-          const key = variable.replace("color-", "");
-
-          stateful.push(
-            new CssRuleRegular(`[data-${name}-${state}-bg='${key}']${selector}`, {
-              background: `var(--${variable})`,
-            }),
-          );
-        }
-
-        responsive.push(...this.stateRegistry.scope(state, stateful));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.stateRegistry.stateful((state, pseudo) =>
+        this.tokenRules("color-", ["background"], (key) => `[data-${prefix}${state}bg='${key}']${pseudo}`),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("color-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
     return this.attributes(
-      [
-        "bg",
-        ...this.stateRegistry.entries.map(([state]) => `${state}-bg`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bg`),
-        ...this.breakpointRegistry.entries.flatMap(([name]) =>
-          this.stateRegistry.entries.map(([state]) => `${name}-${state}-bg`),
-        ),
-      ],
-      type,
+      ["bg", ...this.stateRegistry.entries.map(([state]) => `${state}-bg`)],
+      this.union(this.config, "color-"),
     );
   }
 }

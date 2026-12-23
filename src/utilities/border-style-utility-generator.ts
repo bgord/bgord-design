@@ -1,180 +1,36 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { BorderStyleTokenGenerator } from "../tokens/border-style-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class BorderStyleUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    BorderStyleTokenGenerator: BorderStyleTokenGenerator,
-  ) {
-    super("Border style utilities");
+  /* Order matters: the generic side goes first, so the specific ones can override it. */
+  private readonly sides = {
+    bs: ["border-style"],
+    bsx: ["border-left-style", "border-right-style"],
+    bsy: ["border-top-style", "border-bottom-style"],
+    bst: ["border-top-style"],
+    bsr: ["border-right-style"],
+    bsb: ["border-bottom-style"],
+    bsl: ["border-left-style"],
+  };
+
+  constructor(breakpointRegistry: BreakpointRegistry, BorderStyleTokenGenerator: BorderStyleTokenGenerator) {
+    super(breakpointRegistry);
     this.config = BorderStyleTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(new CssRuleRegular(`[data-bs='${key}']`, { "border-style": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bsx='${key}']`, {
-          "border-left-style": `var(--${variable})`,
-          "border-right-style": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bsy='${key}']`, {
-          "border-top-style": `var(--${variable})`,
-          "border-bottom-style": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(new CssRuleRegular(`[data-bst='${key}']`, { "border-top-style": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(new CssRuleRegular(`[data-bsr='${key}']`, { "border-right-style": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bsb='${key}']`, { "border-bottom-style": `var(--${variable})` }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("border-style-", "");
-
-      regular.push(new CssRuleRegular(`[data-bsl='${key}']`, { "border-left-style": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bs='${key}']`, { "border-style": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bsx='${key}']`, {
-            "border-left-style": `var(--${variable})`,
-            "border-right-style": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bsy='${key}']`, {
-            "border-top-style": `var(--${variable})`,
-            "border-bottom-style": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bst='${key}']`, { "border-top-style": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bsr='${key}']`, { "border-right-style": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bsb='${key}']`, { "border-bottom-style": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("border-style-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bsl='${key}']`, { "border-left-style": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.sides).flatMap(([side, properties]) =>
+        this.tokenRules("border-style-", properties, (key) => `[data-${prefix}${side}='${key}']`),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("border-style-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      [
-        "bs",
-        "bsx",
-        "bsy",
-        "bst",
-        "bsr",
-        "bsb",
-        "bsl",
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bs`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bsx`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bsy`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bst`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bsr`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bsb`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bsl`),
-      ],
-      type,
-    );
+    return this.attributes(Object.keys(this.sides), this.union(this.config, "border-style-"));
   }
 }

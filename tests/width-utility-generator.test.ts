@@ -8,7 +8,6 @@ describe("WidthUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new WidthUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Width utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-width='100%'] { width: 100%; }
       [data-width='auto'] { width: auto; }

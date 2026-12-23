@@ -1,61 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { FontFamilyTokenGenerator } from "../tokens/font-family-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class FontFamilyUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    FontFamilyTokenGenerator: FontFamilyTokenGenerator,
-  ) {
-    super("Font-family utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, FontFamilyTokenGenerator: FontFamilyTokenGenerator) {
+    super(breakpointRegistry);
     this.config = FontFamilyTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("font-family-", "");
-
-      regular.push(new CssRuleRegular(`[data-ff='${key}']`, { "font-family": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("font-family-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-ff='${key}']`, { "font-family": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("font-family-", ["font-family"], (key) => `[data-${prefix}ff='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("font-family-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(["ff", ...this.breakpointRegistry.entries.map(([name]) => `${name}-ff`)], type);
+    return this.attributes(["ff"], this.union(this.config, "font-family-"));
   }
 }

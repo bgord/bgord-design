@@ -10,7 +10,6 @@ describe("GapUtilityGenerator", () => {
     const SpacingTokenGenerator = new Tokens.SpacingTokenGenerator();
     const generator = new GapUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
-    expect(generator.name).toEqual("Gap utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-gap='0'] { gap: var(--spacing-0); }
       [data-gap='0-5'] { gap: var(--spacing-0-5); }
@@ -104,7 +103,7 @@ describe("GapUtilityGenerator", () => {
     const generator = new GapUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
     expect(generator.css()).toEqual(
-      "[data-gap='1'] { gap: var(--spacing-1); }\n[data-gap='2'] { gap: var(--spacing-2); }@media (max-width: 768px) { [data-md-gap='1'] { gap: var(--spacing-1); }\n[data-md-gap='2'] { gap: var(--spacing-2); }}",
+      "[data-gap='1'] { gap: var(--spacing-1); }\n[data-gap='2'] { gap: var(--spacing-2); }\n@media (max-width: 768px) { [data-md-gap='1'] { gap: var(--spacing-1); }\n[data-md-gap='2'] { gap: var(--spacing-2); } }",
     );
     expect(generator.toTypeScript()).toEqual(`"data-gap"?: "1" | "2"; "data-md-gap"?: "1" | "2";`);
   });

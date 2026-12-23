@@ -1,60 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { FontSizeTokenGenerator } from "../tokens/font-size-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class FontSizeUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    FontSizeTokenGenerator: FontSizeTokenGenerator,
-  ) {
-    super("Font-size utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, FontSizeTokenGenerator: FontSizeTokenGenerator) {
+    super(breakpointRegistry);
     this.config = FontSizeTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("font-size-", "");
-
-      regular.push(new CssRuleRegular(`[data-fs='${key}']`, { "font-size": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("font-size-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-fs='${key}']`, { "font-size": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("font-size-", ["font-size"], (key) => `[data-${prefix}fs='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key.replace("font-size-", "")}"`)
-      .join(" | ");
-
-    return this.attributes(["fs", ...this.breakpointRegistry.entries.map(([name]) => `${name}-fs`)], type);
+    return this.attributes(["fs"], this.union(this.config, "font-size-"));
   }
 }

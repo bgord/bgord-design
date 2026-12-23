@@ -10,7 +10,6 @@ describe("ZIndexUtilityGenerator", () => {
     const ZIndexTokenGenerator = new Tokens.ZIndexTokenGenerator();
     const generator = new ZIndexUtilityGenerator(breakpoints, ZIndexTokenGenerator);
 
-    expect(generator.name).toEqual("Z-index utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-z='negative'] { z-index: var(--z-index-negative); }
       [data-z='0'] { z-index: var(--z-index-0); }

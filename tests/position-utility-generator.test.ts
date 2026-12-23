@@ -8,7 +8,6 @@ describe("PositionUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new PositionUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Position utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-position='static'] { position: static; }
       [data-position='relative'] { position: relative; }

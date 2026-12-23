@@ -10,7 +10,6 @@ describe("LineHeightUtilityGenerator", () => {
     const LineHeightTokenGenerator = new Tokens.LineHeightTokenGenerator();
     const generator = new LineHeightUtilityGenerator(breakpoints, LineHeightTokenGenerator);
 
-    expect(generator.name).toEqual("Line height utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-lh='none'] { line-height: var(--line-height-none); }
       [data-lh='display'] { line-height: var(--line-height-display); }

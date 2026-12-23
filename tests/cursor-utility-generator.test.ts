@@ -10,7 +10,6 @@ describe("CursorUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new CursorUtilityGenerator(breakpoints, states);
 
-    expect(generator.name).toEqual("Cursor utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-cursor='wait'] { cursor: wait; }
       [data-cursor='auto'] { cursor: auto; }

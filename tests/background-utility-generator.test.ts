@@ -26,7 +26,6 @@ describe("BackgroundUtilityGenerator", () => {
       AlphaTokenGenerator,
     );
 
-    expect(generator.name).toEqual("Background utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-bg='neutral-0'] { background: var(--color-neutral-0); }
       [data-bg='neutral-50'] { background: var(--color-neutral-50); }

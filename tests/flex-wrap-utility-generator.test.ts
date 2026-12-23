@@ -8,7 +8,6 @@ describe("FlexWrapUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new FlexWrapUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Flex wrap utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-wrap='nowrap'] { flex-wrap: nowrap; }
       [data-wrap='wrap'] { flex-wrap: wrap; }

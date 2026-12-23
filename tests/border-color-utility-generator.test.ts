@@ -26,7 +26,6 @@ describe("BorderColorUtilityGenerator", () => {
       AlphaTokenGenerator,
     );
 
-    expect(generator.name).toEqual("Border color utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-bc='neutral-0'] { border-color: var(--color-neutral-0); }
       [data-bc='neutral-50'] { border-color: var(--color-neutral-50); }

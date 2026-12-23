@@ -8,7 +8,6 @@ describe("MinHeightUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new MinHeightUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Min height utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-minh='0'] { min-height: 0; }
       [data-minh='unset'] { min-height: unset; }

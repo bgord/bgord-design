@@ -8,7 +8,6 @@ describe("AxisPlacementUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new AxisPlacementUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Axis placement utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-main='start'] { justify-content: flex-start; }
       [data-main='end'] { justify-content: flex-end; }

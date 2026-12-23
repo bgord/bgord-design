@@ -10,7 +10,6 @@ describe("PositionersUtilityGenerator", () => {
     const SpacingTokenGenerator = new Tokens.SpacingTokenGenerator();
     const generator = new PositionersUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
-    expect(generator.name).toEqual("Positioners utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-top='0'] { top: var(--spacing-0); }
       [data-top='0-5'] { top: var(--spacing-0-5); }

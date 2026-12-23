@@ -8,7 +8,6 @@ describe("FlexGrowUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new FlexGrowUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Flex grow utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-grow='1'] { flex-grow: 1; }
       [data-grow='unset'] { flex-grow: unset; }

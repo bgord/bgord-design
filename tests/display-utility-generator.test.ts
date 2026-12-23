@@ -8,7 +8,6 @@ describe("DisplayUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new DisplayUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Display utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-disp='flex'] { display: flex; flex-wrap: wrap; }
       [data-disp='flex'] { display: flex; }

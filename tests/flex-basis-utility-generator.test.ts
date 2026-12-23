@@ -8,7 +8,6 @@ describe("FlexBasisUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new FlexBasisUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Flex basis utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-basis='0'] { flex-basis: 0; }
       [data-basis='unset'] { flex-basis: unset; }

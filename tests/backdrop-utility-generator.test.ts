@@ -10,7 +10,6 @@ describe("BackdropUtilityGenerator", () => {
     const BackdropsTokenGenerator = new Tokens.BackdropsTokenGenerator();
     const generator = new BackdropUtilityGenerator(breakpoints, BackdropsTokenGenerator);
 
-    expect(generator.name).toEqual("Backdrop utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-backdrop='none']::backdrop { background: var(--backdrop-none); }
       [data-backdrop='weak']::backdrop { background: var(--backdrop-weak); }

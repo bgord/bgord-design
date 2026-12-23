@@ -8,7 +8,6 @@ describe("TransformUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new TransformUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Transform utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-transform~='uppercase'] { text-transform: uppercase; }
       [data-transform~='lowercase'] { text-transform: lowercase; }

@@ -8,7 +8,6 @@ describe("SelfPlacementUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new SelfPlacementUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Self placement utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-self='auto'] { align-self: auto; }
       [data-self='start'] { align-self: flex-start; }

@@ -10,7 +10,6 @@ describe("LetterSpacingUtilityGenerator", () => {
     const LetterSpacingTokenGenerator = new Tokens.LetterSpacingTokenGenerator();
     const generator = new LetterSpacingUtilityGenerator(breakpoints, LetterSpacingTokenGenerator);
 
-    expect(generator.name).toEqual("Letter spacing utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-ls='tighter'] { letter-spacing: var(--letter-spacing-tighter); }
       [data-ls='tight'] { letter-spacing: var(--letter-spacing-tight); }

@@ -8,7 +8,6 @@ describe("ObjectPositionUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new ObjectPositionUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Object position utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-object-position='top'] { object-position: top; }
       [data-object-position='bottom'] { object-position: bottom; }

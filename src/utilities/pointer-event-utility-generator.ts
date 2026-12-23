@@ -1,54 +1,19 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class PointerEventUtilityGenerator extends UtilityGenerator {
   config = { none: "none", auto: "auto" };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Pointer event utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      regular.push(new CssRuleRegular(`[data-pointer-events='${key}']`, { "pointer-events": value }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-pointer-events='${key}']`, { "pointer-events": value }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.config).map(
+        ([key, value]) =>
+          new CssRuleRegular(`[data-${prefix}pointer-events='${key}']`, { "pointer-events": value }),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["pointer-events", ...this.breakpointRegistry.entries.map(([name]) => `${name}-pointer-events`)],
-      type,
-    );
+    return this.attributes(["pointer-events"], this.union(this.config));
   }
 }

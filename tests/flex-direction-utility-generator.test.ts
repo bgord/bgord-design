@@ -8,7 +8,6 @@ describe("FlexDirectionUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new FlexDirectionUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Flex direction utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-dir='row'] { flex-direction: row; }
       [data-dir='row-reverse'] { flex-direction: row-reverse; }

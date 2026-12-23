@@ -8,7 +8,6 @@ describe("ObjectFitUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new ObjectFitUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Object fit utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-object-fit='contain'] { object-fit: contain; }
       [data-object-fit='cover'] { object-fit: cover; }

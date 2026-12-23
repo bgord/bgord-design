@@ -10,7 +10,6 @@ describe("BorderWidthUtilityGenerator", () => {
     const BorderWidthTokenGenerator = new Tokens.BorderWidthTokenGenerator();
     const generator = new BorderWidthUtilityGenerator(breakpoints, BorderWidthTokenGenerator);
 
-    expect(generator.name).toEqual("Border width utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-bw='none'] { border-width: var(--border-width-none); }
       [data-bw='hairline'] { border-width: var(--border-width-hairline); }

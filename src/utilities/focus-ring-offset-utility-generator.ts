@@ -1,58 +1,21 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class FocusRingOffsetUtilityGenerator extends UtilityGenerator {
   config = { inset: "calc(-1 * var(--border-width-thin))", none: "0" };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Focus-ring offset utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      regular.push(
-        new CssRuleRegular(`[data-focus-ring-offset='${key}']:focus-visible`, { "outline-offset": value }),
-      );
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-focus-ring-offset='${key}']:focus-visible`, {
+    return this.responsive((prefix) =>
+      Object.entries(this.config).map(
+        ([key, value]) =>
+          new CssRuleRegular(`[data-${prefix}focus-ring-offset='${key}']:focus-visible`, {
             "outline-offset": value,
           }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["focus-ring-offset", ...this.breakpointRegistry.entries.map(([name]) => `${name}-focus-ring-offset`)],
-      type,
-    );
+    return this.attributes(["focus-ring-offset"], this.union(this.config));
   }
 }

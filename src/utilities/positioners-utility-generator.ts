@@ -1,113 +1,33 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { SpacingTokenGenerator } from "../tokens/spacing-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class PositionersUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    SpacingTokenGenerator: SpacingTokenGenerator,
-  ) {
-    super("Positioners utilities");
+  private readonly sides = {
+    top: ["top"],
+    right: ["right"],
+    bottom: ["bottom"],
+    left: ["left"],
+    inset: ["inset"],
+  };
+
+  constructor(breakpointRegistry: BreakpointRegistry, SpacingTokenGenerator: SpacingTokenGenerator) {
+    super(breakpointRegistry);
     this.config = SpacingTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-top='${key}']`, { top: `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-right='${key}']`, { right: `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-bottom='${key}']`, { bottom: `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-left='${key}']`, { left: `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("spacing-", "");
-      regular.push(new CssRuleRegular(`[data-inset='${key}']`, { inset: `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(new CssRuleRegular(`[data-${name}-top='${key}']`, { top: `var(--${variable})` }));
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(new CssRuleRegular(`[data-${name}-right='${key}']`, { right: `var(--${variable})` }));
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bottom='${key}']`, { bottom: `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(new CssRuleRegular(`[data-${name}-left='${key}']`, { left: `var(--${variable})` }));
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("spacing-", "");
-        responsive.push(new CssRuleRegular(`[data-${name}-inset='${key}']`, { inset: `var(--${variable})` }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.sides).flatMap(([side, properties]) =>
+        this.tokenRules("spacing-", properties, (key) => `[data-${prefix}${side}='${key}']`),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("spacing-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      [
-        "top",
-        "right",
-        "bottom",
-        "left",
-        "inset",
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-top`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-right`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bottom`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-left`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-inset`),
-      ],
-      type,
-    );
+    return this.attributes(["top", "right", "bottom", "left", "inset"], this.union(this.config, "spacing-"));
   }
 }

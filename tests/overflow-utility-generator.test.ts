@@ -8,7 +8,6 @@ describe("OverflowUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new OverflowUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Overflow utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-overflow='auto'] { overflow: auto; }
       [data-overflow='scroll'] { overflow: scroll; }

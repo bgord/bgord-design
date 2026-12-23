@@ -10,7 +10,6 @@ describe("RadiusUtilityGenerator", () => {
     const RadiusTokenGenerator = new Tokens.RadiusTokenGenerator();
     const generator = new RadiusUtilityGenerator(breakpoints, RadiusTokenGenerator);
 
-    expect(generator.name).toEqual("Radius utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-br='none'] { border-radius: var(--radius-none); }
       [data-br='xs'] { border-radius: var(--radius-xs); }

@@ -10,7 +10,6 @@ describe("MaxHeightUtilityGenerator", () => {
     const BreakpointTokenGenerator = new Tokens.BreakpointTokenGenerator(breakpoints);
     const generator = new MaxHeightUtilityGenerator(breakpoints, BreakpointTokenGenerator);
 
-    expect(generator.name).toEqual("Max height utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-maxh='100%'] { max-height: 100%; }
       [data-maxh='unset'] { max-height: unset; }

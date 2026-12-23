@@ -1,60 +1,22 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class DisplayUtilityGenerator extends UtilityGenerator {
   config = { flex: "flex", block: "block", "inline-block": "inline-block", none: "none" };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Display utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
+    return this.responsive((prefix) =>
+      Object.entries(this.config).flatMap(([key, value]) => {
+        const selector = `[data-${prefix}disp='${key}']`;
+        const rule = new CssRuleRegular(selector, { display: value });
 
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      if (key === "flex") {
-        regular.push(new CssRuleRegular(`[data-disp='${key}']`, { display: value, "flex-wrap": "wrap" }));
-      }
-      regular.push(new CssRuleRegular(`[data-disp='${key}']`, { display: value }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        if (key === "flex") {
-          responsive.push(
-            new CssRuleRegular(`[data-${name}-disp='${key}']`, { display: value, "flex-wrap": "wrap" }),
-          );
-        }
-        responsive.push(new CssRuleRegular(`[data-${name}-disp='${key}']`, { display: value }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+        if (key !== "flex") return [rule];
+        return [new CssRuleRegular(selector, { display: value, "flex-wrap": "wrap" }), rule];
+      }),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["disp", ...this.breakpointRegistry.entries.map(([name]) => `${name}-disp`)],
-      type,
-    );
+    return this.attributes(["disp"], this.union(this.config));
   }
 }

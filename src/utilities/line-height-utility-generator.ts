@@ -1,61 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { LineHeightTokenGenerator } from "../tokens/line-height-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class LineHeightUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    LineHeightTokenGenerator: LineHeightTokenGenerator,
-  ) {
-    super("Line height utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, LineHeightTokenGenerator: LineHeightTokenGenerator) {
+    super(breakpointRegistry);
     this.config = LineHeightTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("line-height-", "");
-
-      regular.push(new CssRuleRegular(`[data-lh='${key}']`, { "line-height": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("line-height-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-lh='${key}']`, { "line-height": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("line-height-", ["line-height"], (key) => `[data-${prefix}lh='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("line-height-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(["lh", ...this.breakpointRegistry.entries.map(([name]) => `${name}-lh`)], type);
+    return this.attributes(["lh"], this.union(this.config, "line-height-"));
   }
 }

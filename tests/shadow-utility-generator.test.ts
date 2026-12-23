@@ -12,7 +12,6 @@ describe("ShadowUtilityGenerator", () => {
     const ShadowTokenGenerator = new Tokens.ShadowTokenGenerator();
     const generator = new ShadowUtilityGenerator(breakpoints, states, ShadowTokenGenerator);
 
-    expect(generator.name).toEqual("Shadow utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-shadow='none'] { box-shadow: var(--shadow-none); }
       [data-shadow='xs'] { box-shadow: var(--shadow-xs); }

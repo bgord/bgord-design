@@ -10,7 +10,6 @@ describe("BorderStyleUtilityGenerator", () => {
     const BorderStyleTokenGenerator = new Tokens.BorderStyleTokenGenerator();
     const generator = new BorderStyleUtilityGenerator(breakpoints, BorderStyleTokenGenerator);
 
-    expect(generator.name).toEqual("Border style utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-bs='none'] { border-style: var(--border-style-none); }
       [data-bs='solid'] { border-style: var(--border-style-solid); }
@@ -120,7 +119,6 @@ describe("BorderStyleUtilityGenerator", () => {
     const BorderStyleTokenGenerator = new Tokens.BorderStyleTokenGenerator({ "border-style-inset": "inset" });
     const generator = new BorderStyleUtilityGenerator(breakpoints, BorderStyleTokenGenerator);
 
-    expect(generator.name).toEqual("Border style utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-bs='none'] { border-style: var(--border-style-none); }
       [data-bs='solid'] { border-style: var(--border-style-solid); }

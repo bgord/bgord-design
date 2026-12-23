@@ -1,52 +1,18 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class WidthUtilityGenerator extends UtilityGenerator {
   config = { "100%": "100%", auto: "auto", unset: "unset" };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Width utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      regular.push(new CssRuleRegular(`[data-width='${key}']`, { width: value }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(new CssRuleRegular(`[data-${name}-width='${key}']`, { width: value }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.config).map(
+        ([key, value]) => new CssRuleRegular(`[data-${prefix}width='${key}']`, { width: value }),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["width", ...this.breakpointRegistry.entries.map(([name]) => `${name}-width`)],
-      type,
-    );
+    return this.attributes(["width"], this.union(this.config));
   }
 }

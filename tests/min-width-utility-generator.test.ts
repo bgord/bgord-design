@@ -8,7 +8,6 @@ describe("MinWidthUtilityGenerator", () => {
   test("basic usage", () => {
     const generator = new MinWidthUtilityGenerator(breakpoints);
 
-    expect(generator.name).toEqual("Min width utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-minw='0'] { min-width: 0; }
       [data-minw='unset'] { min-width: unset; }

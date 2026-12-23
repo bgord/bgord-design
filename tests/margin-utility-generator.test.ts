@@ -10,7 +10,6 @@ describe("MarginUtilityGenerator", () => {
     const SpacingTokenGenerator = new Tokens.SpacingTokenGenerator();
     const generator = new MarginUtilityGenerator(breakpoints, SpacingTokenGenerator);
 
-    expect(generator.name).toEqual("Margin utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-m='0'] { margin: var(--spacing-0); }
       [data-m='0-5'] { margin: var(--spacing-0-5); }

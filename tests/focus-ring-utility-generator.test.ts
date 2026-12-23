@@ -10,7 +10,6 @@ describe("FocusRingUtilityGenerator", () => {
     const FocusRingTokenGenerator = new Tokens.FocusRingTokenGenerator();
     const generator = new FocusRingUtilityGenerator(breakpoints, FocusRingTokenGenerator);
 
-    expect(generator.name).toEqual("Focus-ring utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-focus-ring='brand']:focus-visible { outline: var(--border-width-thin) var(--border-style-solid) var(--color-brand-500); outline-offset: var(--border-width-thin); }
       [data-focus-ring='neutral']:focus-visible { outline: var(--border-width-thin) var(--border-style-solid) var(--color-neutral-300); outline-offset: var(--border-width-thin); }

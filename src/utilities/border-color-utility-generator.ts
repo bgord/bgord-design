@@ -5,15 +5,26 @@ import type { BrandTokenGenerator } from "../tokens/brand-token-generator";
 import type { DangerTokenGenerator } from "../tokens/danger-token-generator";
 import type { GrayscaleTokenGenerator } from "../tokens/grayscale-token-generator";
 import type { PositiveTokenGenerator } from "../tokens/positive-token-generator";
+import type { TokenConfigType } from "../tokens/template";
 import type { WarningTokenGenerator } from "../tokens/warning-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class BorderColorUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
+
+  /* Order matters: the generic side goes first, so the specific ones can override it. */
+  private readonly sides = {
+    bc: ["border-color"],
+    bcx: ["border-left-color", "border-right-color"],
+    bcy: ["border-top-color", "border-bottom-color"],
+    bct: ["border-top-color"],
+    bcr: ["border-right-color"],
+    bcb: ["border-bottom-color"],
+    bcl: ["border-left-color"],
+  };
 
   constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
+    breakpointRegistry: BreakpointRegistry,
     readonly stateRegistry: StateRegistry,
     GrayscaleTokenGenerator: GrayscaleTokenGenerator,
     BrandTokenGenerator: BrandTokenGenerator,
@@ -22,7 +33,7 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
     WarningTokenGenerator: WarningTokenGenerator,
     AlphaTokenGenerator: AlphaTokenGenerator,
   ) {
-    super("Border color utilities");
+    super(breakpointRegistry);
 
     this.config = {
       ...GrayscaleTokenGenerator.getConfig(),
@@ -35,181 +46,22 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(new CssRuleRegular(`[data-bc='${key}']`, { "border-color": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bcx='${key}']`, {
-          "border-left-color": `var(--${variable})`,
-          "border-right-color": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bcy='${key}']`, {
-          "border-top-color": `var(--${variable})`,
-          "border-bottom-color": `var(--${variable})`,
-        }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(new CssRuleRegular(`[data-bct='${key}']`, { "border-top-color": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(new CssRuleRegular(`[data-bcr='${key}']`, { "border-right-color": `var(--${variable})` }));
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-bcb='${key}']`, { "border-bottom-color": `var(--${variable})` }),
-      );
-    }
-
-    for (const variable of config) {
-      const key = variable.replace("color-", "");
-
-      regular.push(new CssRuleRegular(`[data-bcl='${key}']`, { "border-left-color": `var(--${variable})` }));
-    }
-
-    for (const [state, selector] of this.stateRegistry.entries) {
-      const stateful: Array<CssRuleStrategy> = [];
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        stateful.push(
-          new CssRuleRegular(`[data-${state}-bc='${key}']${selector}`, {
-            "border-color": `var(--${variable})`,
-          }),
-        );
-      }
-
-      regular.push(...this.stateRegistry.scope(state, stateful));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleStrategy> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bc='${key}']`, { "border-color": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bcx='${key}']`, {
-            "border-left-color": `var(--${variable})`,
-            "border-right-color": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bcy='${key}']`, {
-            "border-top-color": `var(--${variable})`,
-            "border-bottom-color": `var(--${variable})`,
-          }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bct='${key}']`, { "border-top-color": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bcr='${key}']`, { "border-right-color": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bcb='${key}']`, { "border-bottom-color": `var(--${variable})` }),
-        );
-      }
-
-      for (const variable of config) {
-        const key = variable.replace("color-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-bcl='${key}']`, { "border-left-color": `var(--${variable})` }),
-        );
-      }
-
-      for (const [state, selector] of this.stateRegistry.entries) {
-        const stateful: Array<CssRuleStrategy> = [];
-
-        for (const variable of config) {
-          const key = variable.replace("color-", "");
-
-          stateful.push(
-            new CssRuleRegular(`[data-${name}-${state}-bc='${key}']${selector}`, {
-              "border-color": `var(--${variable})`,
-            }),
-          );
-        }
-
-        responsive.push(...this.stateRegistry.scope(state, stateful));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.stateRegistry.stateful((state, pseudo) =>
+        Object.entries(this.sides)
+          .filter(([side]) => state === "" || side === "bc")
+          .flatMap(([side, properties]) =>
+            this.tokenRules(
+              "color-",
+              properties,
+              (key) => `[data-${prefix}${state}${side}='${key}']${pseudo}`,
+            ),
+          ),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("color-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
     return this.attributes(
       [
         "bc",
@@ -220,18 +72,8 @@ export class BorderColorUtilityGenerator extends UtilityGenerator {
         "bcx",
         "bcy",
         ...this.stateRegistry.entries.map(([state]) => `${state}-bc`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bc`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bct`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcr`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcb`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcl`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcx`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-bcy`),
-        ...this.breakpointRegistry.entries.flatMap(([name]) =>
-          this.stateRegistry.entries.map(([state]) => `${name}-${state}-bc`),
-        ),
       ],
-      type,
+      this.union(this.config, "color-"),
     );
   }
 }

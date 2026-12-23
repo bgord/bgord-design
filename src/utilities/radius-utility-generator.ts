@@ -1,61 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { RadiusTokenGenerator } from "../tokens/radius-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class RadiusUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    RadiusTokenGenerator: RadiusTokenGenerator,
-  ) {
-    super("Radius utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, RadiusTokenGenerator: RadiusTokenGenerator) {
+    super(breakpointRegistry);
     this.config = RadiusTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("radius-", "");
-
-      regular.push(new CssRuleRegular(`[data-br='${key}']`, { "border-radius": `var(--${variable})` }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("radius-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-br='${key}']`, { "border-radius": `var(--${variable})` }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("radius-", ["border-radius"], (key) => `[data-${prefix}br='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("radius-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(["br", ...this.breakpointRegistry.entries.map(([name]) => `${name}-br`)], type);
+    return this.attributes(["br"], this.union(this.config, "radius-"));
   }
 }

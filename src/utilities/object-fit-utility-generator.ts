@@ -1,5 +1,4 @@
-import type { BreakpointRegistry } from "../breakpoint-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class ObjectFitUtilityGenerator extends UtilityGenerator {
@@ -11,48 +10,15 @@ export class ObjectFitUtilityGenerator extends UtilityGenerator {
     none: "none",
   };
 
-  constructor(readonly breakpointRegistry: BreakpointRegistry) {
-    super("Object fit utilities");
-  }
-
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      regular.push(new CssRuleRegular(`[data-object-fit='${key}']`, { "object-fit": value }));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(new CssRuleRegular(`[data-${name}-object-fit='${key}']`, { "object-fit": value }));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      Object.entries(this.config).map(
+        ([key, value]) => new CssRuleRegular(`[data-${prefix}object-fit='${key}']`, { "object-fit": value }),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["object-fit", ...this.breakpointRegistry.entries.map(([name]) => `${name}-object-fit`)],
-      type,
-    );
+    return this.attributes(["object-fit"], this.union(this.config));
   }
 }

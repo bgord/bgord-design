@@ -24,7 +24,6 @@ describe("FontColorUtilityGenerator", () => {
       WarningTokenGenerator,
     );
 
-    expect(generator.name).toEqual("Font-color utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-color='neutral-0'] { color: var(--color-neutral-0); }
       [data-color='neutral-50'] { color: var(--color-neutral-50); }

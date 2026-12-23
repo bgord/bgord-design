@@ -10,7 +10,6 @@ describe("FontSizeUtilityGenerator", () => {
     const FontSizeTokenGenerator = new Tokens.FontSizeTokenGenerator();
     const generator = new FontSizeUtilityGenerator(breakpoints, FontSizeTokenGenerator);
 
-    expect(generator.name).toEqual("Font-size utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-fs='xs'] { font-size: var(--font-size-xs); }
       [data-fs='sm'] { font-size: var(--font-size-sm); }

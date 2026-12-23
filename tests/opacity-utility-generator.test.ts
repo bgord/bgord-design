@@ -12,7 +12,6 @@ describe("OpacityUtilityGenerator", () => {
     const OpacityTokenGenerator = new Tokens.OpacityTokenGenerator();
     const generator = new OpacityUtilityGenerator(breakpoints, states, OpacityTokenGenerator);
 
-    expect(generator.name).toEqual("Opacity utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-opacity='full'] { opacity: var(--opacity-full); }
       [data-opacity='high'] { opacity: var(--opacity-high); }

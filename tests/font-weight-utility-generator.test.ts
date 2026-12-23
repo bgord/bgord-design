@@ -10,7 +10,6 @@ describe("FontWeightUtilityGenerator", () => {
     const FontWeightTokenGenerator = new Tokens.FontWeightTokenGenerator();
     const generator = new FontWeightUtilityGenerator(breakpoints, FontWeightTokenGenerator);
 
-    expect(generator.name).toEqual("Font-weight utilities");
     expect(generator.css()).toEqualIgnoringWhitespace(`
       [data-fw='light'] { font-weight: var(--font-weight-light); }
       [data-fw='regular'] { font-weight: var(--font-weight-regular); }

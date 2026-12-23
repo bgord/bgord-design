@@ -1,85 +1,33 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { StateRegistry } from "../state-registry";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import { CssRuleRegular } from "./css-rule.strategy";
 import { UtilityGenerator } from "./template";
 
 export class CursorUtilityGenerator extends UtilityGenerator {
   config = { wait: "wait", auto: "auto", pointer: "pointer", "not-allowed": "not-allowed" };
 
   constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
+    breakpointRegistry: BreakpointRegistry,
     readonly stateRegistry: StateRegistry,
   ) {
-    super("Cursor utilities");
+    super(breakpointRegistry);
   }
 
   css() {
-    const config = Object.entries(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const [key, value] of config) {
-      regular.push(new CssRuleRegular(`[data-cursor='${key}']`, { cursor: value }));
-    }
-
-    for (const [state, selector] of this.stateRegistry.entries) {
-      const stateful: Array<CssRuleStrategy> = [];
-
-      for (const [key, value] of config) {
-        stateful.push(new CssRuleRegular(`[data-${state}-cursor='${key}']${selector}`, { cursor: value }));
-      }
-
-      regular.push(...this.stateRegistry.scope(state, stateful));
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleStrategy> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const [key, value] of config) {
-        responsive.push(new CssRuleRegular(`[data-${name}-cursor='${key}']`, { cursor: value }));
-      }
-
-      for (const [state, selector] of this.stateRegistry.entries) {
-        const stateful: Array<CssRuleStrategy> = [];
-
-        for (const [key, value] of config) {
-          stateful.push(
-            new CssRuleRegular(`[data-${name}-${state}-cursor='${key}']${selector}`, { cursor: value }),
-          );
-        }
-
-        responsive.push(...this.stateRegistry.scope(state, stateful));
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.stateRegistry.stateful((state, pseudo) =>
+        Object.entries(this.config).map(
+          ([key, value]) =>
+            new CssRuleRegular(`[data-${prefix}${state}cursor='${key}']${pseudo}`, { cursor: value }),
+        ),
+      ),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
     return this.attributes(
-      [
-        "cursor",
-        ...this.stateRegistry.entries.map(([state]) => `${state}-cursor`),
-        ...this.breakpointRegistry.entries.map(([name]) => `${name}-cursor`),
-        ...this.breakpointRegistry.entries.flatMap(([name]) =>
-          this.stateRegistry.entries.map(([state]) => `${name}-${state}-cursor`),
-        ),
-      ],
-      type,
+      ["cursor", ...this.stateRegistry.entries.map(([state]) => `${state}-cursor`)],
+      this.union(this.config),
     );
   }
 }

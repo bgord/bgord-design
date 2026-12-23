@@ -1,72 +1,23 @@
 import type { BreakpointRegistry } from "../breakpoint-registry";
 import type { SizeTokenGenerator } from "../tokens/size-token-generator";
-import { CssRuleRegular, type CssRuleStrategy } from "./css-rule.strategy";
+import type { TokenConfigType } from "../tokens/template";
 import { UtilityGenerator } from "./template";
 
 export class SizeUtilityGenerator extends UtilityGenerator {
-  config = {};
+  config: TokenConfigType;
 
-  constructor(
-    readonly breakpointRegistry: BreakpointRegistry,
-    SizeTokenGenerator: SizeTokenGenerator,
-  ) {
-    super("Size utilities");
+  constructor(breakpointRegistry: BreakpointRegistry, SizeTokenGenerator: SizeTokenGenerator) {
+    super(breakpointRegistry);
     this.config = SizeTokenGenerator.getConfig();
   }
 
   css() {
-    const config = Object.keys(this.config);
-
-    let result = "";
-
-    const regular: Array<CssRuleStrategy> = [];
-
-    for (const variable of config) {
-      const key = variable.replace("size-", "");
-
-      regular.push(
-        new CssRuleRegular(`[data-size='${key}']`, {
-          height: `var(--${variable})`,
-          width: `var(--${variable})`,
-        }),
-      );
-    }
-
-    result += this.rules(regular);
-
-    for (const [name, breakpoint] of this.breakpointRegistry.entries) {
-      const responsive: Array<CssRuleRegular> = [];
-
-      result += `@media (max-width: ${breakpoint}px) { `;
-
-      for (const variable of config) {
-        const key = variable.replace("size-", "");
-
-        responsive.push(
-          new CssRuleRegular(`[data-${name}-size='${key}']`, {
-            height: `var(--${variable})`,
-            width: `var(--${variable})`,
-          }),
-        );
-      }
-
-      result += this.rules(responsive);
-
-      result += "}";
-    }
-
-    return result;
+    return this.responsive((prefix) =>
+      this.tokenRules("size-", ["height", "width"], (key) => `[data-${prefix}size='${key}']`),
+    );
   }
 
   toTypeScript() {
-    const type = Object.keys(this.config)
-      .map((key) => key.replace("size-", ""))
-      .map((key) => `"${key}"`)
-      .join(" | ");
-
-    return this.attributes(
-      ["size", ...this.breakpointRegistry.entries.map(([name]) => `${name}-size`)],
-      type,
-    );
+    return this.attributes(["size"], this.union(this.config, "size-"));
   }
 }
