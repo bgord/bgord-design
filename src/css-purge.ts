@@ -48,13 +48,13 @@ export async function main(argv: Array<string>, isEntrypoint: boolean): Promise<
 
   if (!path) {
     process.stderr.write("Usage: bgord-css-purge <css-file>\n");
-    process.exit(1);
-  } else {
-    const css = await Bun.file(path).text();
-    const result = await postcss(plugins).process(css, { from: undefined });
-
-    await Bun.write(path, result.css);
+    return process.exit(1);
   }
+
+  const css = await Bun.file(path).text();
+  const result = await postcss(plugins).process(css, { from: undefined });
+
+  await Bun.write(path, result.css);
 }
 
 await main(process.argv, import.meta.main);
