@@ -62,6 +62,7 @@ void (async function main() {
   const hoverFocus = new StateRegistry({ hover: true, focus: true });
   const hoverFocusActive = new StateRegistry({ hover: true, focus: true, active: true });
 
+  /* Order matters: generic utilities go first, so the specific ones can override them. */
   const generators = [
     new UtilityGenerators.StackUtilityGenerator(breakpointRegistry),
     new UtilityGenerators.DisplayUtilityGenerator(breakpointRegistry),
